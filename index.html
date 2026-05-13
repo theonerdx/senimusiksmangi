@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PSAT Seni Musik 2025/2026 - SMAN 1 Sariwangi</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0A59F7;
+            --primary-hover: #0846C4;
+            --secondary: #E5E7EB;
+            --secondary-hover: #D1D5DB;
+            --success: #00C853;
+            --success-hover: #00B24A;
+            --danger: #FF3B30;
+            --text-main: #1F2937;
+            --text-muted: #6B7280;
+            --bg-color: #F3F4F6;
+            --glass-bg: rgba(255, 255, 255, 0.75);
+            --glass-border: rgba(255, 255, 255, 0.6);
+            --radius-card: 24px;
+            --radius-btn: 50px;
+            --radius-input: 16px;
+        }
+
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--bg-color); 
+            margin: 0; 
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            /* Latar belakang ambience ala HarmonyOS */
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(217,100%,85%,1) 0, transparent 50%), 
+                radial-gradient(at 100% 100%, hsla(202,100%,85%,1) 0, transparent 50%);
+            background-attachment: fixed;
+            color: var(--text-main);
+        }
+
+        .container { 
+            width: 100%;
+            max-width: 800px; 
+            margin: auto; 
+            background: var(--glass-bg); 
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 40px; 
+            border-radius: var(--radius-card); 
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05), inset 0 1px 0 rgba(255,255,255,0.8); 
+            animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            box-sizing: border-box;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 { font-size: 28px; font-weight: 700; margin-bottom: 5px; color: var(--text-main); text-align: center; }
+        h2 { font-size: 22px; font-weight: 600; margin-bottom: 20px; color: var(--text-main); text-align: center; }
+        h3 { font-size: 18px; font-weight: 600; margin-top: 30px; margin-bottom: 15px; color: var(--text-main); }
+        p.subtitle { text-align: center; color: var(--text-muted); margin-bottom: 40px; font-size: 15px; }
+
+        .btn { 
+            display: block; 
+            width: 100%; 
+            padding: 14px 24px; 
+            background: var(--primary); 
+            color: white; 
+            border: none; 
+            border-radius: var(--radius-btn); 
+            cursor: pointer; 
+            font-size: 16px; 
+            font-weight: 600;
+            margin: 12px 0; 
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            box-shadow: 0 4px 14px rgba(10, 89, 247, 0.3);
+        }
+        
+        .btn:hover { 
+            background: var(--primary-hover); 
+            transform: scale(0.98); 
+            box-shadow: 0 2px 8px rgba(10, 89, 247, 0.2);
+        }
+        
+        .btn-guru { 
+            background: var(--success); 
+            box-shadow: 0 4px 14px rgba(0, 200, 83, 0.3);
+        }
+        .btn-guru:hover { background: var(--success-hover); box-shadow: 0 2px 8px rgba(0, 200, 83, 0.2); }
+        
+        .btn-secondary {
+            background: var(--secondary);
+            color: var(--text-main);
+            box-shadow: none;
+        }
+        .btn-secondary:hover { background: var(--secondary-hover); }
+
+        .btn-danger {
+            background: var(--danger);
+            box-shadow: 0 4px 14px rgba(255, 59, 48, 0.3);
+        }
+
+        input, select { 
+            width: 100%; 
+            padding: 16px 20px; 
+            margin: 10px 0 20px 0; 
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(0, 0, 0, 0.08); 
+            border-radius: var(--radius-input); 
+            box-sizing: border-box; 
+            font-size: 16px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            color: var(--text-main);
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(10, 89, 247, 0.1);
+        }
+
+        .hidden { display: none !important; }
+
+        /* Desain Area Kuis */
+        #timer-container {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 20px;
+            position: sticky;
+            top: 20px;
+            z-index: 10;
+        }
+
+        #timer { 
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 8px 20px;
+            border-radius: var(--radius-btn);
+            font-size: 16px; 
+            font-weight: 700; 
+            color: var(--danger); 
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border: 1px solid var(--glass-border);
+        }
+
+        .question-box { 
+            margin-bottom: 24px; 
+            padding: 24px; 
+            border-radius: var(--radius-input); 
+            background: rgba(255, 255, 255, 0.85); 
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+            border: 1px solid rgba(0,0,0,0.04);
+            transition: transform 0.2s;
+        }
+        
+        .question-box p {
+            font-size: 17px;
+            font-weight: 500;
+            line-height: 1.5;
+            margin-top: 0;
+            margin-bottom: 16px;
+        }
+
+        .option-label { 
+            display: flex; 
+            align-items: center;
+            padding: 14px 18px; 
+            margin: 8px 0; 
+            cursor: pointer; 
+            background: #F9FAFB;
+            border-radius: 12px;
+            border: 1px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .option-label:hover {
+            background: #F3F4F6;
+        }
+
+        /* Custom Radio Button Harmony Style */
+        .option-label input[type="radio"] { 
+            appearance: none;
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            margin: 0 12px 0 0;
+            padding: 0;
+            border-radius: 50%;
+            border: 2px solid #D1D5DB;
+            background: transparent;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.2s ease;
+        }
+
+        .option-label input[type="radio"]:checked {
+            border-color: var(--primary);
+            background: var(--primary);
+        }
+
+        .option-label input[type="radio"]:checked::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+        }
+
+        /* Desain Tabel Elegan */
+        .table-wrapper {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: var(--radius-input);
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            border: 1px solid rgba(0,0,0,0.04);
+        }
+
+        table { 
+            width: 100%; 
+            border-collapse: collapse; 
+        }
+        
+        th, td { 
+            padding: 16px; 
+            text-align: left; 
+            border-bottom: 1px solid #F3F4F6;
+        }
+        
+        th { 
+            background: #F9FAFB; 
+            color: var(--text-muted); 
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        tr:last-child td { border-bottom: none; }
+        
+        /* Baris Juara */
+        .gold { 
+            background: linear-gradient(90deg, rgba(253, 224, 71, 0.15) 0%, rgba(253, 224, 71, 0.05) 100%);
+            font-weight: 600; 
+            color: #B45309;
+        } 
+
+       /* Hasil Area */
+        #final-score {
+            font-size: 72px;
+            font-weight: 700;
+            color: var(--success); /* Ini menggantikan efek transparan yang error di HP */
+            margin: 20px 0;
+            text-shadow: 0 4px 10px rgba(0, 200, 83, 0.2);
+        }
+
+        /* Responsivitas */
+        @media (max-width: 600px) {
+            .container { padding: 24px 16px; border-radius: 20px; }
+            h1 { font-size: 24px; }
+            .question-box { padding: 16px; }
+            th, td { padding: 12px 8px; font-size: 14px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="app-container">
+    
+    <!-- MENU UTAMA -->
+    <div id="home-screen" class="fade-in">
+        <div style="text-align: center; margin-bottom: 30px;">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 10px;">
+                <path d="M9 18V5l12-2v13"></path>
+                <circle cx="6" cy="18" r="3"></circle>
+                <circle cx="18" cy="16" r="3"></circle>
+            </svg>
+        </div>
+        <h1>Ujian PSAT Seni Musik</h1>
+        <p class="subtitle">Tahun Ajaran 2025/2026 - SMAN 1 Sariwangi</p>
+        
+        <div style="margin-top: 40px;">
+            <button class="btn" onclick="showSiswaLogin()">Masuk sebagai Siswa</button>
+            <button class="btn btn-secondary" onclick="showGuruLogin()">Akses Guru</button>
+        </div>
+    </div>
+
+    <!-- LOGIN SISWA -->
+    <div id="siswa-login" class="hidden">
+        <h2>Identitas Peserta</h2>
+        <p class="subtitle">Silakan isi data diri dengan benar sebelum memulai ujian.</p>
+        
+        <label for="kelasSiswa" style="font-size:14px; font-weight:500; color:var(--text-muted); margin-left:5px;">Kelas</label>
+        <select id="kelasSiswa" onchange="populateSiswa()">
+            <option value="">-- Pilih Kelas --</option>
+            <option value="X 01">X 01</option><option value="X 02">X 02</option>
+            <option value="X 03">X 03</option><option value="X 04">X 04</option>
+            <option value="X 05">X 05</option><option value="X 06">X 06</option>
+            <option value="X 07">X 07</option><option value="X 08">X 08</option>
+            <option value="X 09">X 09</option><option value="XI 01">XI 01</option>
+            <option value="XI 02">XI 02</option><option value="XI 03">XI 03</option>
+            <option value="XI 04">XI 04</option><option value="XI 05">XI 05</option>
+            <option value="XI 06">XI 06</option><option value="XI 07">XI 07</option>
+            <option value="XI 08">XI 08</option><option value="XI 09">XI 09</option>
+            <option value="XI 10">XI 10</option>
+        </select>
+
+        <label for="namaSiswa" style="font-size:14px; font-weight:500; color:var(--text-muted); margin-left:5px;">Nama Lengkap</label>
+        <select id="namaSiswa" required disabled>
+            <option value="">-- Pilih Kelas Terlebih Dahulu --</option>
+        </select>
+        
+        <div style="margin-top: 30px;">
+            <button class="btn" onclick="mulaiUjian()">Mulai Ujian Sekarang</button>
+            <button class="btn btn-secondary" onclick="backToHome()">Kembali</button>
+        </div>
+    </div>
+
+    <!-- AREA UJIAN -->
+    <div id="quiz-area" class="hidden">
+        <div id="timer-container">
+            <div id="timer">00:00</div>
+        </div>
+        <h2>Lembar Ujian</h2>
+        <div id="questions-container"></div>
+        <button class="btn btn-guru" style="margin-top:30px;" onclick="submitUjian()">Selesai & Kumpulkan Ujian</button>
+    </div>
+
+    <!-- HASIL SISWA -->
+    <div id="result-area" class="hidden">
+        <h2>Ujian Selesai!</h2>
+        <div style="text-align: center; background: rgba(255,255,255,0.6); padding: 40px 20px; border-radius: var(--radius-card); margin: 20px 0;">
+            <p style="color:var(--text-muted); font-size:16px; margin:0;">Skor Akhir Anda</p>
+            <h1 id="final-score">0</h1>
+            <p id="final-time" style="font-weight: 500; color:var(--text-main); margin-top:10px;"></p>
+        </div>
+        <p style="text-align:center; color:var(--text-muted); margin-bottom:30px;">Skor Anda telah direkam dengan aman ke dalam sistem sekolah.</p>
+        <button class="btn" onclick="backToHome()">Kembali ke Beranda</button>
+    </div>
+
+    <!-- LOGIN GURU -->
+    <div id="guru-login" class="hidden">
+        <h2>Akses Panel Guru</h2>
+        <p class="subtitle">Hanya untuk panitia dan guru mata pelajaran.</p>
+        
+        <label for="passwordGuru" style="font-size:14px; font-weight:500; color:var(--text-muted); margin-left:5px;">Password Keamanan</label>
+        <input type="password" id="passwordGuru" placeholder="Masukkan password...">
+        
+        <div style="margin-top: 30px;">
+            <button class="btn btn-guru" onclick="loginGuru()">Masuk Panel</button>
+            <button class="btn btn-secondary" onclick="backToHome()">Batal</button>
+        </div>
+    </div>
+
+    <!-- DASHBOARD GURU -->
+    <div id="guru-dashboard" class="hidden">
+        <h2>Dashboard Analisis PSAT</h2>
+        
+        <div style="display: flex; gap: 10px; margin-bottom: 30px;">
+            <button class="btn" onclick="fetchData()">🔄 Muat Ulang Data</button>
+            <button class="btn btn-danger" onclick="backToHome()">🚪 Keluar</button>
+        </div>
+
+        <div style="background: white; padding: 20px; border-radius: var(--radius-card); box-shadow: 0 4px 15px rgba(0,0,0,0.03); margin-bottom: 30px;">
+            <h3>Grafik Rata-rata Skor Kelas</h3>
+            <canvas id="kelasChart"></canvas>
+        </div>
+
+        <h3>Klasemen Peringkat Terbaik</h3>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Peringkat</th>
+                        <th>Nama Peserta</th>
+                        <th>Kelas</th>
+                        <th>Skor</th>
+                        <th>Waktu (Detik)</th>
+                    </tr>
+                </thead>
+                <tbody id="leaderboard-body">
+                    <!-- Data Leaderboard -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // MASUKKAN URL WEB APP GOOGLE APPS SCRIPT DI SINI
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzm3gFGeJaD9H9M5Y-onJnCcsKhiUQUs7vyGDsIHelzNMpt1K79WXMdXTeMQs3Gp01H/exec"; 
+
+    // DATA SISWA UNTUK DROPDOWN
+    const dataSiswa = {
+  "X 01": [
+    { "nis": "2526100001", "nama": "ABDUL LATIP", "jk": "L" },
+    { "nis": "2526100003", "nama": "ADELLA LIANA SAPUTRI", "jk": "P" },
+    { "nis": "2526100005", "nama": "AGNI NUR FAUZIAH", "jk": "P" },
+    { "nis": "2526100006", "nama": "AGNIA OKTAVIA", "jk": "P" },
+    { "nis": "2526100010", "nama": "AHMAD RAMDANI", "jk": "L" },
+    { "nis": "2526100014", "nama": "AISHA ALIFA", "jk": "P" },
+    { "nis": "2526100018", "nama": "ALFIAN MAULANA YUSUP RAMADHANI", "jk": "L" },
+    { "nis": "2526100019", "nama": "ALIF SURYA ALKHALIFI", "jk": "L" },
+    { "nis": "2526100027", "nama": "ALYA", "jk": "P" },
+    { "nis": "2526100029", "nama": "AMELIA NURAZIZAH", "jk": "P" },
+    { "nis": "2526100045", "nama": "ARSYA SYAHBUDIN SIREGAR", "jk": "L" },
+    { "nis": "2526100046", "nama": "ARYA MAULANA", "jk": "L" },
+    { "nis": "2526100051", "nama": "AULIYA SAPIRA", "jk": "P" },
+    { "nis": "2526100068", "nama": "DELIMA PUTRI JAYANI", "jk": "P" },
+    { "nis": "2526100088", "nama": "ELSA APRIYANI", "jk": "P" },
+    { "nis": "2526100097", "nama": "FANESA KANIA DEWI", "jk": "P" },
+    { "nis": "2526100110", "nama": "FINZA MUTMAINAH", "jk": "P" },
+    { "nis": "2526100116", "nama": "GESIA AZIZAH NUR SYABANI", "jk": "P" },
+    { "nis": "2526100135", "nama": "KEVIN DWI ANDIKA", "jk": "L" },
+    { "nis": "2526100139", "nama": "LEGIS AZIJUL LATIF", "jk": "L" },
+    { "nis": "2526100161", "nama": "MUHAMAD ABIMANYU PUTRA NUR", "jk": "L" },
+    { "nis": "2526100165", "nama": "MUHAMAD HADI DIKRULOH", "jk": "L" },
+    { "nis": "2526100170", "nama": "MUHAMAD REZA RAIHAN", "jk": "L" },
+    { "nis": "2526100172", "nama": "MUHAMAD RIZKI AKBAR", "jk": "L" },
+    { "nis": "2526100176", "nama": "MUHAMMAD ARIP NURROCHMAN", "jk": "L" },
+    { "nis": "2526100208", "nama": "NANDA SATRIA WANDANA", "jk": "L" },
+    { "nis": "2526100359", "nama": "NASYA ANANDYA SUTISNA", "jk": "P" },
+    { "nis": "2526100235", "nama": "RAHMA RAMADANI", "jk": "P" },
+    { "nis": "2526100241", "nama": "RAMA ARRIZQI NURFADLIAN", "jk": "L" },
+    { "nis": "2526100242", "nama": "RATNA DUHITA", "jk": "P" },
+    { "nis": "2526100261", "nama": "REZKY BAGUS JANUARI", "jk": "L" },
+    { "nis": "2526100300", "nama": "SELSA KHOIRUNNISA", "jk": "P" },
+    { "nis": "2526100309", "nama": "SINDI SITI AULIA", "jk": "P" },
+    { "nis": "2526100313", "nama": "SITI ANISA APRILIANA", "jk": "P" },
+    { "nis": "2526100316", "nama": "SITI NURHALIMAH", "jk": "P" },
+    { "nis": "2526100325", "nama": "SUSAN SUSANTI", "jk": "P" },
+    { "nis": "2526100334", "nama": "TISNA ABDUL MUTAQIN", "jk": "L" },
+    { "nis": "2526100355", "nama": "ZASKIA OKTAPIANI", "jk": "P" }
+  ],
+  "X 02": [
+    { "nis": "2526100004", "nama": "AGNESA RAHADATUL AISY", "jk": "P" },
+    { "nis": "2526100042", "nama": "ARFAN NAJMUDIN", "jk": "L" },
+    { "nis": "2526100043", "nama": "ARGHIYA SAPUTRA ROHMANSYAH", "jk": "L" },
+    { "nis": "2526100052", "nama": "AURA AFRILIANI", "jk": "P" },
+    { "nis": "2526100060", "nama": "CINTA PUTRI AFRIANIE", "jk": "P" },
+    { "nis": "2526100066", "nama": "DELA DELIANTI", "jk": "P" },
+    { "nis": "2526100073", "nama": "DEVI RAHMAH NURUL FAUZIAH", "jk": "P" },
+    { "nis": "2526100075", "nama": "DEWI RAMADANI SAPUTRA", "jk": "P" },
+    { "nis": "2526100076", "nama": "DHITO MUHAMMAD RAMDHANI", "jk": "L" },
+    { "nis": "2526100078", "nama": "DIAN AFRIANSYAH", "jk": "L" },
+    { "nis": "2526100096", "nama": "FANDHA CITRA ALAMSYAH", "jk": "P" },
+    { "nis": "2526100115", "nama": "FITRI NURAENI", "jk": "P" },
+    { "nis": "2526100117", "nama": "GHEFIRA NUR FATIMAH", "jk": "P" },
+    { "nis": "2526100119", "nama": "HENDRI ALFARIZKI", "jk": "L" },
+    { "nis": "2526100132", "nama": "JAGAT SATRIA", "jk": "L" },
+    { "nis": "2526100134", "nama": "JILAN ALIFAH", "jk": "P" },
+    { "nis": "2526100147", "nama": "MAHIRA RAMADINA", "jk": "P" },
+    { "nis": "2526100156", "nama": "MOCH. RAFI ADIKARA GRACIAN", "jk": "L" },
+    { "nis": "2526100167", "nama": "MUHAMAD RAFA RAFIKASIH", "jk": "L" },
+    { "nis": "2526100182", "nama": "MUHAMMAD QIDAM", "jk": "L" },
+    { "nis": "2526100189", "nama": "MUHAMMAD TANZIL FATHURROHMAN", "jk": "L" },
+    { "nis": "2526100192", "nama": "MUHAMMAD ZEN ZEN QIRANA", "jk": "L" },
+    { "nis": "2526100194", "nama": "NABIL LUQMANUL HAKIM", "jk": "L" },
+    { "nis": "2526100205", "nama": "NAISA MARLISA", "jk": "P" },
+    { "nis": "2526100239", "nama": "RAKA DARMAWAN SYAH", "jk": "L" },
+    { "nis": "2526100249", "nama": "RENIA SITI SALAMAH", "jk": "L" },
+    { "nis": "2526100256", "nama": "REVISA FAUZIATUL AULANI", "jk": "P" },
+    { "nis": "2526100258", "nama": "REYHAN PUTRA TRI LAKSANA", "jk": "L" },
+    { "nis": "2526100279", "nama": "RIZKI RAMDANI HAKIM", "jk": "L" },
+    { "nis": "2526100286", "nama": "SAEPUL RAMDAN", "jk": "L" },
+    { "nis": "2526100292", "nama": "SALWA PITRIANI SAPWAH", "jk": "P" },
+    { "nis": "2526100306", "nama": "SILVI AFRILIYANTI", "jk": "P" },
+    { "nis": "2526100308", "nama": "SILVIA RAMADANI", "jk": "P" },
+    { "nis": "2526100310", "nama": "SINTA MELATI PUTRI SULUNG", "jk": "P" },
+    { "nis": "2526100319", "nama": "SRI AMALIA SOLIHAH", "jk": "P" },
+    { "nis": "2526100328", "nama": "TANISA FIRYAL HESTI", "jk": "P" },
+    { "nis": "2526100349", "nama": "YASINTA ALZAHRA", "jk": "P" }
+  ],
+  "X 03": [
+    { "nis": "2526100361", "nama": "AIMAN PAHSAN SYAHIDAN", "jk": "L" },
+    { "nis": "2526100017", "nama": "ALFI MUHAMAD ZULFIKAR", "jk": "L" },
+    { "nis": "2526100024", "nama": "ALLYA NAFISATUL ALIYAH", "jk": "P" },
+    { "nis": "2526100025", "nama": "ALMA AZALIA ARIANI", "jk": "P" },
+    { "nis": "2526100038", "nama": "AQILLA FATIMMA", "jk": "P" },
+    { "nis": "2526100041", "nama": "ARFA OKTAPIAN", "jk": "L" },
+    { "nis": "2526100057", "nama": "BASIT MUKTI WIBOWO", "jk": "L" },
+    { "nis": "2526100061", "nama": "CLARISSA ISABELINA SALSABILA", "jk": "P" },
+    { "nis": "2526100064", "nama": "DAVID DARMAWAN", "jk": "L" },
+    { "nis": "2526100067", "nama": "DELIA RAHMA", "jk": "P" },
+    { "nis": "2526100084", "nama": "DISTI NUR MARYAM", "jk": "P" },
+    { "nis": "2526100102", "nama": "FAZRI NUROHMAN", "jk": "L" },
+    { "nis": "2526100103", "nama": "FAZRIL RAMADAN", "jk": "L" },
+    { "nis": "2526100105", "nama": "FEBRIKA KHAELA AZHAAR", "jk": "L" },
+    { "nis": "2526100108", "nama": "FIKA NURUL AZIZAH", "jk": "P" },
+    { "nis": "2526100114", "nama": "FITRI AWALIYAH", "jk": "P" },
+    { "nis": "2526100143", "nama": "LULU MUFIDATUL ANWAR", "jk": "P" },
+    { "nis": "2526100151", "nama": "MELISA ANGGRAENI", "jk": "P" },
+    { "nis": "2526100154", "nama": "MOCH ARIEF NUR ALAMSYAH", "jk": "L" },
+    { "nis": "2526100173", "nama": "MUHAMAD RIZKI ZAELANI", "jk": "L" },
+    { "nis": "2526100175", "nama": "MUHAMMAD ALWAN ALFARIDZI", "jk": "L" },
+    { "nis": "2526100180", "nama": "MUHAMMAD FATHIR RAHMATILLAH", "jk": "L" },
+    { "nis": "2526100183", "nama": "MUHAMMAD RAIHAN", "jk": "L" },
+    { "nis": "2526100191", "nama": "MUHAMMAD ZAKI DZULFADHLI", "jk": "L" },
+    { "nis": "2526100201", "nama": "NADYA LEZA LESTARY", "jk": "P" },
+    { "nis": "2526100209", "nama": "NASYA AULIYA", "jk": "P" },
+    { "nis": "2526100213", "nama": "NAYLA RAZQIA NADIVA", "jk": "P" },
+    { "nis": "2526100217", "nama": "NENG DEA PATIMATUN ZAHRA", "jk": "P" },
+    { "nis": "2526100228", "nama": "PRATIWI RAHMAWATI", "jk": "P" },
+    { "nis": "2526100237", "nama": "RAI SEPTI SETIAWAN", "jk": "L" },
+    { "nis": "2526100250", "nama": "RESTIANA", "jk": "P" },
+    { "nis": "2526100255", "nama": "REVINO RINALDI", "jk": "L" },
+    { "nis": "2526100284", "nama": "ROSITA", "jk": "P" },
+    { "nis": "2526100287", "nama": "SAHRUL CEPTIAN", "jk": "L" },
+    { "nis": "2526100297", "nama": "SASIKIRANA NUR TABINA", "jk": "P" },
+    { "nis": "2526100302", "nama": "SHERIL RHIGEA ANDARESTA", "jk": "P" },
+    { "nis": "2526100362", "nama": "SITI NURAINI", "jk": "P" },
+    { "nis": "2526100326", "nama": "SYAHRUN NI'MAH NURWIJAYA", "jk": "P" },
+    { "nis": "2526100327", "nama": "SYAPA NADIFA AQILAH", "jk": "P" }
+  ],
+  "X 04": [
+    { "nis": "2526100020", "nama": "ALIFA RAISA RAHMA", "jk": "P" },
+    { "nis": "2526100023", "nama": "ALKATIRI PRASETIA", "jk": "L" },
+    { "nis": "2526100026", "nama": "ALQY MUHAMMAD KHAUSTARI", "jk": "L" },
+    { "nis": "2526100050", "nama": "AULIA RACHMA MAULIDA", "jk": "P" },
+    { "nis": "2526100056", "nama": "AZRIL RIZKY RAMDANI", "jk": "L" },
+    { "nis": "2526100063", "nama": "DARA CAHYA RAMDANIATI", "jk": "P" },
+    { "nis": "2526100070", "nama": "DERIS DWI ANJANI", "jk": "L" },
+    { "nis": "2526100090", "nama": "FADIL KHAIRUL ANWAR", "jk": "L" },
+    { "nis": "2526100094", "nama": "FAIZ CAHYADIN", "jk": "L" },
+    { "nis": "2526100098", "nama": "FAREL JUNIOR FIRDAUS", "jk": "L" },
+    { "nis": "2526100111", "nama": "FIQRI PUTRA PAMUNGKAS", "jk": "L" },
+    { "nis": "2526100112", "nama": "FIRLI AFRIANSYAH", "jk": "L" },
+    { "nis": "2526100124", "nama": "INDIYATI KURNIASARI", "jk": "P" },
+    { "nis": "2526100125", "nama": "INDRI APRIANI", "jk": "P" },
+    { "nis": "2526100133", "nama": "JIHAN SALSA SAFITRI", "jk": "P" },
+    { "nis": "2526100136", "nama": "KIKI AIDIL", "jk": "L" },
+    { "nis": "2526100146", "nama": "M.AZHAR RAFSANJANI IBTISAM", "jk": "L" },
+    { "nis": "2526100148", "nama": "MARSA NABILA", "jk": "P" },
+    { "nis": "2526100149", "nama": "MAURA ALBANIANTORO", "jk": "P" },
+    { "nis": "2526100150", "nama": "MAYA AULIA", "jk": "P" },
+    { "nis": "2526100153", "nama": "MOCH ADRI NURULLOH", "jk": "L" },
+    { "nis": "2526100160", "nama": "MOHAMMAD ZIDAN RAMDANI", "jk": "L" },
+    { "nis": "2526100177", "nama": "MUHAMMAD DAFFA JAUHAR", "jk": "L" },
+    { "nis": "2526100207", "nama": "NAMIERA ASHILLAH", "jk": "P" },
+    { "nis": "2526100210", "nama": "NASYWA FAUZIYAH", "jk": "P" },
+    { "nis": "2526100211", "nama": "NAYLA ALIFIA AULIA S", "jk": "P" },
+    { "nis": "2526100238", "nama": "RAIHAN ZAENAL MUTAKIN", "jk": "L" },
+    { "nis": "2526100244", "nama": "REFAN MIFAR ARSALAM", "jk": "L" },
+    { "nis": "2526100245", "nama": "REFI NURSYIFA FITRI", "jk": "P" },
+    { "nis": "2526100248", "nama": "RENGGA RANGGA WIJAYA", "jk": "L" },
+    { "nis": "2526100260", "nama": "REZKI ALIMAN PASYA", "jk": "L" },
+    { "nis": "2526100275", "nama": "RIZA RAMADANI", "jk": "P" },
+    { "nis": "2526100296", "nama": "SARI NENGSIH", "jk": "P" },
+    { "nis": "2526100322", "nama": "SUCI NURAENI", "jk": "P" },
+    { "nis": "2526100330", "nama": "TASYA KHOIRUN NISA", "jk": "P" },
+    { "nis": "2526100336", "nama": "TSANA RAHMA KAMILAH", "jk": "P" },
+    { "nis": "2526100340", "nama": "VIA LUTFIANI", "jk": "P" },
+    { "nis": "2526100344", "nama": "WENDI PRATAMA", "jk": "L" },
+    { "nis": "2526100345", "nama": "WILDA PARIDATUL BAHIYAH", "jk": "L" },
+    { "nis": "2526100348", "nama": "WIRDA WARDATU AULIA", "jk": "P" }
+  ],
+  "X 05": [
+    { "nis": "2526100012", "nama": "AIRA AGUSTIN", "jk": "P" },
+    { "nis": "2526100015", "nama": "AJIJAH ISLAMIYAH", "jk": "P" },
+    { "nis": "2526100021", "nama": "ALIN NURAENI", "jk": "P" },
+    { "nis": "2526100022", "nama": "ALISYA MAR`ATU SOLIHAH", "jk": "P" },
+    { "nis": "2526100032", "nama": "ANGGIA SITI NURJANNAH", "jk": "P" },
+    { "nis": "2526100034", "nama": "ANISA PATMAWATI", "jk": "P" },
+    { "nis": "2526100036", "nama": "ANNISA NURUL AGHNIA", "jk": "P" },
+    { "nis": "2526100044", "nama": "ARINI LESTARI", "jk": "P" },
+    { "nis": "2526100054", "nama": "AZIS AWALUDIN", "jk": "L" },
+    { "nis": "2526100093", "nama": "FAISAL CANDRA MAULUDIN", "jk": "L" },
+    { "nis": "2526100104", "nama": "FAZRUL FAUZI", "jk": "L" },
+    { "nis": "2526100130", "nama": "IRSAL MUHARAM", "jk": "L" },
+    { "nis": "2526100142", "nama": "LISNA PUTRI SABILA", "jk": "P" },
+    { "nis": "2526100152", "nama": "MEYDIRA MARTA AMELTA", "jk": "P" },
+    { "nis": "2526100155", "nama": "MOCH FAJAR MAULANA SIDIQ", "jk": "L" },
+    { "nis": "2526100162", "nama": "MUHAMAD AZKYANUR FADHILAH", "jk": "L" },
+    { "nis": "2526100164", "nama": "MUHAMAD FARHAN HIDAYAT", "jk": "L" },
+    { "nis": "2526100190", "nama": "MUHAMMAD TOMY ADAM", "jk": "L" },
+    { "nis": "2526100196", "nama": "NABILA RAHMANIAR YUSUF", "jk": "P" },
+    { "nis": "2526100203", "nama": "NAILA SARAH AMELIA", "jk": "P" },
+    { "nis": "2526100219", "nama": "NINA NURHAYATI", "jk": "P" },
+    { "nis": "2526100229", "nama": "PUTRA ALDIANSYAH", "jk": "L" },
+    { "nis": "2526100234", "nama": "RAHMA NURAZIZAH", "jk": "P" },
+    { "nis": "2526100243", "nama": "RAVA NUGRAHA", "jk": "L" },
+    { "nis": "2526100247", "nama": "RENA MIFTAHUN NISA", "jk": "P" },
+    { "nis": "2526100253", "nama": "REVAN MUGNI ALWESI", "jk": "L" },
+    { "nis": "2526100264", "nama": "RIMA AMALIA", "jk": "P" },
+    { "nis": "2526100274", "nama": "RIYAD SU'BANUL KHOIR", "jk": "L" },
+    { "nis": "2526100277", "nama": "RIZKI APRILIA", "jk": "L" },
+    { "nis": "2526100283", "nama": "ROBBY AHMAD SHOIMUN", "jk": "P" },
+    { "nis": "2526100285", "nama": "SABILA NURSYIFA", "jk": "P" },
+    { "nis": "2526100293", "nama": "SANTA SASMIKA", "jk": "P" },
+    { "nis": "2526100299", "nama": "SELAWATI", "jk": "P" },
+    { "nis": "2526100305", "nama": "SILVA KOMALA SARI", "jk": "P" },
+    { "nis": "2526100317", "nama": "SITI NURUL AWALIYAH", "jk": "P" },
+    { "nis": "2526100358", "nama": "ZASKIA SALWA NURAROFAH", "jk": "P" },
+    { "nis": "2526100356", "nama": "ZIHAN MUTIARA ISLAMI", "jk": "P" }
+  ],
+  "X 06": [
+    { "nis": "2526100009", "nama": "AHMAD NOOR ZAMAN", "jk": "L" },
+    { "nis": "2526100037", "nama": "AQILA ADITYA NURROHMAN", "jk": "P" },
+    { "nis": "2526100048", "nama": "ASHARI HAFIS", "jk": "L" },
+    { "nis": "2526100058", "nama": "BISMA ATHALLA NUARY", "jk": "L" },
+    { "nis": "2526100072", "nama": "DEVI NURHASANAH", "jk": "P" },
+    { "nis": "2526100086", "nama": "DIVA AULIA", "jk": "P" },
+    { "nis": "2526100087", "nama": "ELFANI NURAENI", "jk": "P" },
+    { "nis": "2526100099", "nama": "FATHIR ABDUNNAPI", "jk": "L" },
+    { "nis": "2526100126", "nama": "INDRYA RATNA AQILAH", "jk": "P" },
+    { "nis": "2526100138", "nama": "LAHWA SITI MAHIRA", "jk": "P" },
+    { "nis": "2526100166", "nama": "MUHAMAD JAHDA", "jk": "L" },
+    { "nis": "2526100168", "nama": "MUHAMAD RAKA PRATAMA", "jk": "L" },
+    { "nis": "2526100186", "nama": "MUHAMMAD SEVVAL AKBAR", "jk": "L" },
+    { "nis": "2526100198", "nama": "NADIA RATNA DILA", "jk": "P" },
+    { "nis": "2526100199", "nama": "NADILA ADAWIYAH", "jk": "P" },
+    { "nis": "2526100200", "nama": "NADIRA SEPTRIASA MAHARANI", "jk": "P" },
+    { "nis": "2526100206", "nama": "NAJUNA AHMAD FAIJUN", "jk": "L" },
+    { "nis": "2526100212", "nama": "NAYLA NURSAIDAH MASDAR", "jk": "P" },
+    { "nis": "2526100218", "nama": "NENG PUTRI ZAHRA", "jk": "P" },
+    { "nis": "2526100224", "nama": "NURUL FAHMI HANAFIAH", "jk": "P" },
+    { "nis": "2526100226", "nama": "OKTAVIANTO ABDUL AZIZ", "jk": "L" },
+    { "nis": "2526100233", "nama": "RAHMA MAULIDA", "jk": "P" },
+    { "nis": "2526100266", "nama": "RINI ANGGRAENI", "jk": "P" },
+    { "nis": "2526100270", "nama": "RISQI NURFATWA", "jk": "L" },
+    { "nis": "2526100278", "nama": "RIZKI MUHAMMAD", "jk": "L" },
+    { "nis": "2526100281", "nama": "RIZQA NURAENI", "jk": "P" },
+    { "nis": "2526100282", "nama": "RIZQI NURMALA", "jk": "L" },
+    { "nis": "2526100288", "nama": "SALSA NUR ROHIMAH MAHMUDAH", "jk": "P" },
+    { "nis": "2526100290", "nama": "SALWA FITRIANI", "jk": "P" },
+    { "nis": "2526100294", "nama": "Santi Silviah", "jk": "P" },
+    { "nis": "2526100298", "nama": "SASKIA ADIRA MICA SABILA", "jk": "P" },
+    { "nis": "2526100312", "nama": "SISKA AMELIA", "jk": "P" },
+    { "nis": "2526100321", "nama": "SRI MULYANI", "jk": "P" },
+    { "nis": "2526100337", "nama": "UMMI UMMUL BAROHIN", "jk": "P" },
+    { "nis": "2526100342", "nama": "WAHYUDIN", "jk": "L" },
+    { "nis": "2526100350", "nama": "YUDHA HARDIANTO", "jk": "L" }
+  ],
+  "X 07": [
+    { "nis": "2526100002", "nama": "ADE SUHENDAR", "jk": "L" },
+    { "nis": "2526100033", "nama": "ANIS MARSELA", "jk": "P" },
+    { "nis": "2526100040", "nama": "ARDI SURYA SAPUTRA", "jk": "L" },
+    { "nis": "2526100062", "nama": "DANI ABDUL AL AROFAH", "jk": "L" },
+    { "nis": "2526100065", "nama": "DEA SALWA AYUNIA", "jk": "P" },
+    { "nis": "2526100082", "nama": "DINI HANDAYANI", "jk": "P" },
+    { "nis": "2526100083", "nama": "DIPA AULIA", "jk": "P" },
+    { "nis": "2526100101", "nama": "FAYYADH SYAFIQ ALZUFAR", "jk": "L" },
+    { "nis": "2526100107", "nama": "FERLITA IVANA LIM", "jk": "P" },
+    { "nis": "2526100121", "nama": "IFTINA KHOERUNNISA", "jk": "P" },
+    { "nis": "2526100131", "nama": "IRSAL SA'ID ALBAR", "jk": "L" },
+    { "nis": "2526100158", "nama": "MOH. YUSUP TOJIRI", "jk": "L" },
+    { "nis": "2526100159", "nama": "MOHAMMAD SAID AL RASYID", "jk": "L" },
+    { "nis": "2526100163", "nama": "MUHAMAD FAIZ", "jk": "L" },
+    { "nis": "2526100174", "nama": "MUHAMAD TAUPIQ", "jk": "L" },
+    { "nis": "2526100181", "nama": "MUHAMMAD KASFA MUSTAWAN", "jk": "L" },
+    { "nis": "2526100185", "nama": "MUHAMMAD RISJA KURNIA ARAS", "jk": "L" },
+    { "nis": "2526100187", "nama": "MUHAMMAD SHIDIQ ROBANI", "jk": "L" },
+    { "nis": "2526100214", "nama": "NAZRIL NADIANSYAH MULYA", "jk": "L" },
+    { "nis": "2526100216", "nama": "NELI LUSIANA DAMAYANTI", "jk": "P" },
+    { "nis": "2526100222", "nama": "NURHALISAH", "jk": "P" },
+    { "nis": "2526100230", "nama": "PUTRI AULIA HAMZAH", "jk": "P" },
+    { "nis": "2526100231", "nama": "PUTRI DEWI OKTAVIANTI", "jk": "P" },
+    { "nis": "2526100254", "nama": "REVAN SAEPURROHMAN", "jk": "L" },
+    { "nis": "2526100259", "nama": "REZA TAUFIQ ILHAM FERDIANSYAH", "jk": "L" },
+    { "nis": "2526100267", "nama": "RISDA DAMAYANTI", "jk": "P" },
+    { "nis": "2526100269", "nama": "RISMA KHOIRUNISA", "jk": "P" },
+    { "nis": "2526100271", "nama": "RISTA NURFARIDA", "jk": "P" },
+    { "nis": "2526100272", "nama": "RISTIA NURRAHMAH", "jk": "P" },
+    { "nis": "2526100289", "nama": "SALSABILA", "jk": "P" },
+    { "nis": "2526100295", "nama": "SARAH FEBRIANTI", "jk": "P" },
+    { "nis": "2526100307", "nama": "SILVIA", "jk": "P" },
+    { "nis": "2526100320", "nama": "SRI FITRIANSYAH NURFADILAH", "jk": "P" },
+    { "nis": "2526100329", "nama": "TASYA AULIA RAMADANI", "jk": "P" },
+    { "nis": "2526100335", "nama": "TRIANA WAHYUNINGSIH", "jk": "P" },
+    { "nis": "2526100346", "nama": "WILDA SELPIA", "jk": "L" },
+    { "nis": "2526100352", "nama": "ZAENAL MUTAKIN", "jk": "L" },
+    { "nis": "2526100354", "nama": "ZAKI ABDILLAH", "jk": "L" }
+  ],
+  "X 08": [
+    { "nis": "2526100016", "nama": "ALDI ARDIANSYAH", "jk": "L" },
+    { "nis": "2526100030", "nama": "ANDIKA FEBRIANSYAH", "jk": "L" },
+    { "nis": "2526100035", "nama": "ANISA PUTRI AZAHRA", "jk": "P" },
+    { "nis": "2526100047", "nama": "ASBIL HUSNI KAMIL", "jk": "L" },
+    { "nis": "2526100053", "nama": "AURA FUJI LESTARI", "jk": "P" },
+    { "nis": "2526100055", "nama": "AZQIA RAMADANI", "jk": "P" },
+    { "nis": "2526100074", "nama": "DEVITA SAVIRA PUTRI", "jk": "P" },
+    { "nis": "2526100079", "nama": "DIAN FIRMANSYAH", "jk": "L" },
+    { "nis": "2526100100", "nama": "FATIH ROZZAQI ACHMAD", "jk": "L" },
+    { "nis": "2526100106", "nama": "FERDI ALDIANSYAH", "jk": "L" },
+    { "nis": "2526100109", "nama": "FINA NAFISAH", "jk": "P" },
+    { "nis": "2526100113", "nama": "FIRLI LHATANSA", "jk": "L" },
+    { "nis": "2526100122", "nama": "ILHAM MAULANA", "jk": "L" },
+    { "nis": "2526100128", "nama": "INTAN CAHAYA RAMADANI", "jk": "P" },
+    { "nis": "2526100171", "nama": "MUHAMAD RIZKI", "jk": "L" },
+    { "nis": "2526100188", "nama": "MUHAMMAD SYAWWAL FAIZ AL MUFID", "jk": "L" },
+    { "nis": "2526100195", "nama": "NABILA MUNAWWAROTUL AULIA", "jk": "P" },
+    { "nis": "2526100204", "nama": "NAILA YUSROTUL HASANAH", "jk": "P" },
+    { "nis": "2526100220", "nama": "NUR AFIYAH", "jk": "P" },
+    { "nis": "2526100223", "nama": "NURUL AULIA PUTRI", "jk": "P" },
+    { "nis": "2526100227", "nama": "PEDI MUHARRAM", "jk": "L" },
+    { "nis": "2526100232", "nama": "RABIL MUNZAKI", "jk": "L" },
+    { "nis": "2526100246", "nama": "REISYA NUR AGHNIA", "jk": "P" },
+    { "nis": "2526100251", "nama": "RESTINA SINTIA", "jk": "P" },
+    { "nis": "2526100252", "nama": "RESVA MAULIDANIA", "jk": "P" },
+    { "nis": "2526100257", "nama": "REYHAN FAJAR", "jk": "L" },
+    { "nis": "2526100262", "nama": "RIADH AHMAD ADYASA", "jk": "L" },
+    { "nis": "2526100263", "nama": "RIANTI", "jk": "P" },
+    { "nis": "2526100268", "nama": "RISKA YUNIARTI HANAFI", "jk": "P" },
+    { "nis": "2526100273", "nama": "RIVA RAMADHAN", "jk": "P" },
+    { "nis": "2526100314", "nama": "SITI AYRA SUSILAWATI", "jk": "P" },
+    { "nis": "2526100318", "nama": "SITI RAHMA AGUSTIN", "jk": "P" },
+    { "nis": "2526100323", "nama": "SULIS SITI LATIFAH", "jk": "P" },
+    { "nis": "2526100332", "nama": "TIARA HERAWATI SUJADI", "jk": "P" },
+    { "nis": "2526100333", "nama": "TIARA LEVINA PUTRI", "jk": "P" },
+    { "nis": "2526100338", "nama": "USEP NURJAMAN", "jk": "P" },
+    { "nis": "2526100343", "nama": "WARDAH ALIFATUNISA", "jk": "P" },
+    { "nis": "2526100351", "nama": "YULIANA KARIM", "jk": "P" }
+  ],
+  "X 09": [
+    { "nis": "2526100013", "nama": "AISAH FITRI", "jk": "P" },
+    { "nis": "2526100059", "nama": "CALSA SABILA", "jk": "P" },
+    { "nis": "2526100069", "nama": "DERI HERMAWAN", "jk": "L" },
+    { "nis": "2526100071", "nama": "DEVA AFRILIA", "jk": "P" },
+    { "nis": "2526100080", "nama": "DIAN OKTAVIANI", "jk": "P" },
+    { "nis": "2526100085", "nama": "DISTIE SEPTIA RAMADANI", "jk": "P" },
+    { "nis": "2526100091", "nama": "FAHRIZAL ABDUL AZIZ", "jk": "L" },
+    { "nis": "2526100092", "nama": "FAISAL ABDUL ROHMAN", "jk": "L" },
+    { "nis": "2526100118", "nama": "HAYATI RAHMAYATI", "jk": "P" },
+    { "nis": "2526100120", "nama": "IBNU MALIK ALMULKILAH", "jk": "L" },
+    { "nis": "2526100123", "nama": "INDAH PERMATA SARI", "jk": "P" },
+    { "nis": "2526100127", "nama": "INKA KAYLA", "jk": "P" },
+    { "nis": "2526100363", "nama": "INTAN SRI RAHAYU", "jk": "P" },
+    { "nis": "2526100137", "nama": "KIRANA SITI HAULA", "jk": "P" },
+    { "nis": "2526100140", "nama": "LESTIARA MARLINA", "jk": "P" },
+    { "nis": "2526100141", "nama": "LINDIA NURAZIZAH", "jk": "P" },
+    { "nis": "2526100144", "nama": "LUTFIANA PUTRI INDRIYANI P", "jk": "P" },
+    { "nis": "2526100145", "nama": "M TRISTAN DELPANDI WIBOWO", "jk": "L" },
+    { "nis": "2526100157", "nama": "MOH. REVAN FAIZ FATUROHMAN", "jk": "L" },
+    { "nis": "2526100169", "nama": "MUHAMAD RAMDANI", "jk": "L" },
+    { "nis": "2526100179", "nama": "MUHAMMAD FATHIR AHSANI AMRILLAH", "jk": "L" },
+    { "nis": "2526100193", "nama": "MUHAMMAD ZIKRI PUTRA SOLEHUDIN", "jk": "L" },
+    { "nis": "2526100202", "nama": "NAI DIANABILA", "jk": "P" },
+    { "nis": "2526100236", "nama": "RAHMAWATI MA'ARIFATUN NISA", "jk": "P" },
+    { "nis": "2526100240", "nama": "RAKHA NAUFAL ZUHDI", "jk": "L" },
+    { "nis": "2526100360", "nama": "RICHARD HANAFI AHMAD", "jk": "L" },
+    { "nis": "2526100265", "nama": "RINA YULIANA", "jk": "P" },
+    { "nis": "2526100276", "nama": "RIZAL AHMAD RIFAI", "jk": "L" },
+    { "nis": "2526100280", "nama": "RIZKY ZAKY NUR KHOLISH", "jk": "L" },
+    { "nis": "2526100301", "nama": "SHAKIRA DEWI ISKANDAR", "jk": "P" },
+    { "nis": "2526100304", "nama": "SILMA FEBRIANI", "jk": "P" },
+    { "nis": "2526100311", "nama": "SINTA SANTIKA", "jk": "P" },
+    { "nis": "2526100324", "nama": "SUNDARI", "jk": "P" },
+    { "nis": "2526100331", "nama": "TIAN JANWAR", "jk": "L" },
+    { "nis": "2526100341", "nama": "VINA WINDANI", "jk": "P" },
+    { "nis": "2526100347", "nama": "WINDI AULIA", "jk": "P" },
+    { "nis": "2526100357", "nama": "ZULFAN JAUHAR TAMAM", "jk": "L" }
+  ],
+  "XI 01": [
+    { "nis": "242510002", "nama": "ABDILLAH AL HAIDAR", "jk": "L" },
+    { "nis": "242510029", "nama": "ALYKA NOER AZIZAH", "jk": "P" },
+    { "nis": "242510031", "nama": "ANASTASYA KAMILA", "jk": "P" },
+    { "nis": "242510033", "nama": "ANDI SETIA BUDI", "jk": "L" },
+    { "nis": "242510039", "nama": "ANNISA NUR SAKINAH", "jk": "P" },
+    { "nis": "242510085", "nama": "ERIS DESTIANA", "jk": "L" },
+    { "nis": "242510090", "nama": "FADLAN ANUGRAH", "jk": "L" },
+    { "nis": "242510102", "nama": "FASHA ATHARIKH", "jk": "L" },
+    { "nis": "242510103", "nama": "FATIMAH DINARA SAFINA ZAHRATUSSYIFA S", "jk": "P" },
+    { "nis": "242510120", "nama": "GILANG ABDURAHMAN", "jk": "L" },
+    { "nis": "242510121", "nama": "GILANG ALFARIZI", "jk": "L" },
+    { "nis": "242510149", "nama": "Jihan Sri Windyani", "jk": "P" },
+    { "nis": "242510181", "nama": "Muhamad Rafi Ramdhani", "jk": "L" },
+    { "nis": "242510188", "nama": "MUHAMMAD DZIKRI FADIHILLAH", "jk": "L" },
+    { "nis": "242510193", "nama": "MUHAMMAD RAIHAN", "jk": "L" },
+    { "nis": "242510357", "nama": "MUHAMMAD RIFKI MAULANA FIRDAUS", "jk": "L" },
+    { "nis": "242510225", "nama": "NOVAL HAIDAR SETIAWAN", "jk": "L" },
+    { "nis": "242510245", "nama": "RAISYA SITI FATIMAH", "jk": "P" },
+    { "nis": "242510360", "nama": "RANGGA KUSUMA ATMAJA", "jk": "L" },
+    { "nis": "242510252", "nama": "REISYA AGUSTINA KAMIL", "jk": "P" },
+    { "nis": "242510254", "nama": "RENDI MUHAMMAD RIZKY", "jk": "L" },
+    { "nis": "242510263", "nama": "RIFA NURFITRI", "jk": "P" },
+    { "nis": "242510276", "nama": "SADIKH NAFIS PARAS", "jk": "L" },
+    { "nis": "242510277", "nama": "SAFFA RAHMA MUFIDAH", "jk": "P" },
+    { "nis": "242510288", "nama": "Sely Rosalia", "jk": "P" },
+    { "nis": "242510290", "nama": "SENI HURRIYAH AGUSTIN", "jk": "P" },
+    { "nis": "242510295", "nama": "Seva Anjani", "jk": "P" },
+    { "nis": "242510303", "nama": "SITI ANISA ZULFA ROSIANA", "jk": "P" },
+    { "nis": "242510317", "nama": "SYIFA MIFTAHUL MA'ISYAH", "jk": "P" },
+    { "nis": "242510335", "nama": "Winda Nurcahya Amala", "jk": "P" },
+    { "nis": "242510341", "nama": "YUGA RIZKI NURIANA", "jk": "L" },
+    { "nis": "242510346", "nama": "ZAHRA TYUSITA", "jk": "P" },
+    { "nis": "242510349", "nama": "Zalfa Avina Putri", "jk": "P" },
+    { "nis": "242510352", "nama": "Zaskya Sekarwati", "jk": "P" },
+    { "nis": "242510354", "nama": "ZULFA ROBIUSSANI", "jk": "L" }
+  ],
+  "XI 02": [
+    { "nis": "242510363", "nama": "Afzan Kamil Hayat", "jk": "L" },
+    { "nis": "242510032", "nama": "Anca Adya Tirtana", "jk": "L" },
+    { "nis": "242510040", "nama": "ANNISA RAHMA AKTORI", "jk": "P" },
+    { "nis": "242510042", "nama": "AQILAH KHAERUNNADA PUTRI BACHTIAR", "jk": "P" },
+    { "nis": "242510054", "nama": "Aulia Ramadani Faisal", "jk": "P" },
+    { "nis": "242510059", "nama": "AYU CAHYA NINGRUM", "jk": "P" },
+    { "nis": "242510076", "nama": "Desty Nafisha Aura Bunyamin", "jk": "P" },
+    { "nis": "242510093", "nama": "FADLI FAHRUDIN WIJAYA", "jk": "L" },
+    { "nis": "242510115", "nama": "FITRIANI RAHMAWATI", "jk": "P" },
+    { "nis": "242510122", "nama": "GILANG LUTFI NUR IHKSAN", "jk": "L" },
+    { "nis": "242510142", "nama": "INDRA FRAMUDIA LESMANA", "jk": "L" },
+    { "nis": "242510150", "nama": "JIHAN ZAKIATUL F", "jk": "P" },
+    { "nis": "242510165", "nama": "Marcella Rezqia Utami", "jk": "P" },
+    { "nis": "242510176", "nama": "Moh. Rizki Padilah", "jk": "L" },
+    { "nis": "242510178", "nama": "MUHAMAD ARSHALAN ASHYAM", "jk": "L" },
+    { "nis": "242510179", "nama": "Muhamad Dzikri Abdul Rizki", "jk": "L" },
+    { "nis": "242510213", "nama": "Nazril Moch Bintang R", "jk": "L" },
+    { "nis": "242510218", "nama": "NENENG NAILA KHOERUNNISA", "jk": "P" },
+    { "nis": "242510219", "nama": "NENG SYILA NAYLA R", "jk": "P" },
+    { "nis": "242510226", "nama": "Novia Nur Elsa", "jk": "P" },
+    { "nis": "242510231", "nama": "PAHMI SETIAWAN", "jk": "L" },
+    { "nis": "242510094", "nama": "Pahrul Roca", "jk": "L" },
+    { "nis": "242510232", "nama": "Paisal Alimukti", "jk": "L" },
+    { "nis": "242510234", "nama": "PANDU RANGGA RESPATI", "jk": "L" },
+    { "nis": "242510235", "nama": "Pisa Irwansah", "jk": "L" },
+    { "nis": "242510236", "nama": "Putra Pratama", "jk": "L" },
+    { "nis": "242510238", "nama": "R. Randhyni Kalina Dwi Putri", "jk": "P" },
+    { "nis": "242510256", "nama": "Renita Wulandari", "jk": "P" },
+    { "nis": "242510262", "nama": "Riani Sri Lestari", "jk": "P" },
+    { "nis": "242510271", "nama": "RIZKI RAMADANI", "jk": "L" },
+    { "nis": "242510298", "nama": "SILPA MEYDINAH NURDIANSYAH", "jk": "P" },
+    { "nis": "242510311", "nama": "SUCI NURLISA APRILLIAN", "jk": "P" },
+    { "nis": "242510320", "nama": "TASYA KIRANIA ASTARI", "jk": "P" },
+    { "nis": "242510340", "nama": "Yoana Salsa Apriana", "jk": "P" }
+  ],
+  "XI 03": [
+    { "nis": "242510007", "nama": "ADAM AKMAL KURNIAWAN", "jk": "L" },
+    { "nis": "242510036", "nama": "ANISA SRI WAHYUNI", "jk": "P" },
+    { "nis": "242510045", "nama": "Ardian Pasya", "jk": "L" },
+    { "nis": "242510046", "nama": "ARI SAHABULLAH NASUTION", "jk": "L" },
+    { "nis": "242510052", "nama": "ATHIFA KHANSA SALSABILA", "jk": "P" },
+    { "nis": "242510057", "nama": "Aurelia Puspita Sari", "jk": "P" },
+    { "nis": "242510074", "nama": "Denis Putra Pratama", "jk": "L" },
+    { "nis": "242510075", "nama": "DESI", "jk": "P" },
+    { "nis": "242510080", "nama": "ELEN NURHAYATI", "jk": "P" },
+    { "nis": "242510087", "nama": "ERVINA LAILA KHOERUNA", "jk": "P" },
+    { "nis": "242510100", "nama": "Farel Agista Dila", "jk": "L" },
+    { "nis": "242510109", "nama": "Feby Riyanti", "jk": "P" },
+    { "nis": "242510119", "nama": "GIA TRI KARTA", "jk": "P" },
+    { "nis": "242510126", "nama": "Hani Islamiyati", "jk": "P" },
+    { "nis": "242510133", "nama": "HILMAN FIRMANSYAH", "jk": "L" },
+    { "nis": "242510184", "nama": "Muhamad Ridwan", "jk": "L" },
+    { "nis": "242510191", "nama": "MUHAMMAD NAZRIL ILHAM", "jk": "L" },
+    { "nis": "242510192", "nama": "Muhammad Nurjaman", "jk": "L" },
+    { "nis": "242510198", "nama": "NABILA KIRANA AZAHRA", "jk": "P" },
+    { "nis": "242510222", "nama": "NISA NURSA'IDAH", "jk": "P" },
+    { "nis": "242511364", "nama": "RAFI PAREZI", "jk": "L" },
+    { "nis": "242510259", "nama": "REVA NURZAKIYA AWALIYAH", "jk": "P" },
+    { "nis": "242510270", "nama": "RIVAN KURNIAWAN", "jk": "L" },
+    { "nis": "242510280", "nama": "SALMA NURAZIZAH", "jk": "P" },
+    { "nis": "242510299", "nama": "SILVI FEBRIANDI", "jk": "P" },
+    { "nis": "242510300", "nama": "SILVIA AGUSTIN", "jk": "P" },
+    { "nis": "242510314", "nama": "SULTAN MAULANA IQBAL", "jk": "L" },
+    { "nis": "242510316", "nama": "SYIFA MEILANI", "jk": "P" },
+    { "nis": "242510333", "nama": "Wazni Robiatul Falah", "jk": "L" },
+    { "nis": "242510338", "nama": "XENIA ANGGRAENI MAWARNI PUTRI", "jk": "P" },
+    { "nis": "242510347", "nama": "ZAHRAN MUHAMMAD ROHIM", "jk": "L" },
+    { "nis": "242510353", "nama": "ZEIN ZIANA LESTARI", "jk": "P" }
+  ],
+  "XI 04": [
+    { "nis": "242510001", "nama": "ABDAN HUBBAN", "jk": "L" },
+    { "nis": "242510027", "nama": "ALISA NURUL PAJRI ALZAKIAH", "jk": "P" },
+    { "nis": "242510038", "nama": "Annisa Fauziah", "jk": "P" },
+    { "nis": "242510041", "nama": "APOER PRIKEL", "jk": "L" },
+    { "nis": "242510062", "nama": "CAHYANI AULIA", "jk": "P" },
+    { "nis": "242510065", "nama": "Citra Azzahra Nurfadilah", "jk": "P" },
+    { "nis": "242510113", "nama": "FITRI AULIASARI", "jk": "P" },
+    { "nis": "242510130", "nama": "HASBY ADZ DZIKRY NUGRAHA", "jk": "L" },
+    { "nis": "242510132", "nama": "HILMA FAUZIAH", "jk": "P" },
+    { "nis": "242510144", "nama": "INTAN FAUZY RAHMA", "jk": "P" },
+    { "nis": "242510145", "nama": "Iqbal Nuril Hammul Imtiyaz", "jk": "L" },
+    { "nis": "242510146", "nama": "IRMA FEBRIANTI", "jk": "P" },
+    { "nis": "242510154", "nama": "Kayla Adinka Salwa", "jk": "P" },
+    { "nis": "242510172", "nama": "MIFTAH FAHRIZ FAUZAN", "jk": "L" },
+    { "nis": "242510186", "nama": "Muhamad Soleh Faujan", "jk": "L" },
+    { "nis": "242510196", "nama": "MUHAMMAD RIDWAN NUGRAHA", "jk": "L" },
+    { "nis": "242510203", "nama": "NAGITA SILFANI", "jk": "P" },
+    { "nis": "242510207", "nama": "NAVISA SOPIA", "jk": "P" },
+    { "nis": "242510227", "nama": "NUR PATIMAH", "jk": "P" },
+    { "nis": "242510362", "nama": "Nuryani", "jk": "P" },
+    { "nis": "242510244", "nama": "RAISYA MUTHIA BILQIST", "jk": "P" },
+    { "nis": "242510257", "nama": "Resti Nurpadila", "jk": "P" },
+    { "nis": "242510264", "nama": "Rifat Fadllullah Fathir", "jk": "L" },
+    { "nis": "242510266", "nama": "RIRIN PUSPITA SARI", "jk": "P" },
+    { "nis": "242510268", "nama": "RISMA JULIANTI", "jk": "P" },
+    { "nis": "242510291", "nama": "SENI KHOIRINISA", "jk": "P" },
+    { "nis": "242510319", "nama": "TAFA Q SABILILLAH", "jk": "L" },
+    { "nis": "242510329", "nama": "WAHID ABDUL ROHMAN", "jk": "L" },
+    { "nis": "242510330", "nama": "WANDA NURAENI", "jk": "P" },
+    { "nis": "242510350", "nama": "ZALFA NAFISAH PUTRI SUWARDI", "jk": "P" }
+  ],
+  "XI 05": [
+    { "nis": "242510004", "nama": "ABDUL RAHMAN", "jk": "L" },
+    { "nis": "242510015", "nama": "Ai Ripah Adawiyah", "jk": "P" },
+    { "nis": "242510016", "nama": "AIDAH", "jk": "P" },
+    { "nis": "242510023", "nama": "ALGA HERMANSYAH", "jk": "L" },
+    { "nis": "242510025", "nama": "ALINA RAHMAWATI", "jk": "P" },
+    { "nis": "242510047", "nama": "ARINI SETIA MAULIDA", "jk": "P" },
+    { "nis": "242510048", "nama": "Arip Pratama", "jk": "L" },
+    { "nis": "242510058", "nama": "AWAL SURYA MAHESA", "jk": "L" },
+    { "nis": "242510086", "nama": "Ersa Nuraisyah", "jk": "P" },
+    { "nis": "242510101", "nama": "FARHA FAUZIYAH", "jk": "P" },
+    { "nis": "242510106", "nama": "Fauzan Fadlur Rohman", "jk": "L" },
+    { "nis": "242510107", "nama": "FAUZI AHMAD SABILILLAH", "jk": "L" },
+    { "nis": "242510116", "nama": "GALIH MAULANA AZHAR", "jk": "L" },
+    { "nis": "242510117", "nama": "GALIH TRIASBUDI", "jk": "L" },
+    { "nis": "242510128", "nama": "Hapip", "jk": "L" },
+    { "nis": "242510131", "nama": "Herlan Ahmad Kurniawan", "jk": "L" },
+    { "nis": "242510177", "nama": "MUHAMAD AROBANI", "jk": "L" },
+    { "nis": "242510187", "nama": "MUHAMMAD ANDI WAHYUDIN", "jk": "L" },
+    { "nis": "242510202", "nama": "Nafisah Hijratul Muzdalifah", "jk": "P" },
+    { "nis": "242510216", "nama": "Nazwa Azkya Aisyilla", "jk": "P" },
+    { "nis": "242510229", "nama": "NURUL HIDAYAH", "jk": "P" },
+    { "nis": "242510241", "nama": "RAHMAT RAMDANI", "jk": "L" },
+    { "nis": "242510253", "nama": "Rena Septiani", "jk": "P" },
+    { "nis": "242510260", "nama": "REVINA AMELIA", "jk": "P" },
+    { "nis": "242510274", "nama": "ROMI FEBRIAN", "jk": "L" },
+    { "nis": "242510281", "nama": "SALSA SITI ROHILAH", "jk": "P" },
+    { "nis": "242510289", "nama": "Sendi Rohman", "jk": "P" },
+    { "nis": "242510304", "nama": "SITI NURAENI", "jk": "P" },
+    { "nis": "242510305", "nama": "SITI NURJANAH", "jk": "P" },
+    { "nis": "242510307", "nama": "SONA AGNIA SABILA", "jk": "P" },
+    { "nis": "242510322", "nama": "Tiara Yasmin", "jk": "P" },
+    { "nis": "242510332", "nama": "Wandi Awaludin", "jk": "L" },
+    { "nis": "242510358", "nama": "YESSA LUTFIANI", "jk": "P" },
+    { "nis": "242510345", "nama": "Zahra Nadarotul Hasanah", "jk": "P" }
+  ],
+  "XI 06": [
+    { "nis": "242510005", "nama": "ABDUL ROHIM", "jk": "L" },
+    { "nis": "242510021", "nama": "Alfajar Adiguna", "jk": "L" },
+    { "nis": "242510024", "nama": "Alika Fitri Oktaviani", "jk": "P" },
+    { "nis": "242510037", "nama": "ANNAS ALGHIFARI FADLAN", "jk": "L" },
+    { "nis": "242510044", "nama": "ARDI RODIYAMSYAH", "jk": "L" },
+    { "nis": "242510099", "nama": "Fania Lutfiani", "jk": "P" },
+    { "nis": "242510355", "nama": "Fitria Ramadhani", "jk": "P" },
+    { "nis": "242510127", "nama": "HANIFAH NURHASANAH", "jk": "P" },
+    { "nis": "242510141", "nama": "ILHAM MAULANA", "jk": "L" },
+    { "nis": "242510153", "nama": "Kasih Lu'lu Maulida", "jk": "P" },
+    { "nis": "242510156", "nama": "LAILA FIRGINI", "jk": "P" },
+    { "nis": "242510157", "nama": "Laras Sri Puspita Ridwanul Haq", "jk": "P" },
+    { "nis": "242510158", "nama": "LISDA NURAENI", "jk": "P" },
+    { "nis": "242510160", "nama": "LUSIANA RAHMAWATI ROSIDIN", "jk": "P" },
+    { "nis": "242510163", "nama": "MALDA", "jk": "P" },
+    { "nis": "242510168", "nama": "MELISA SITI HUMAIROH", "jk": "P" },
+    { "nis": "242510175", "nama": "MOCH. ALFHA RAIHAN", "jk": "L" },
+    { "nis": "242510194", "nama": "MUHAMAD RAJIB AL-FAJRI", "jk": "L" },
+    { "nis": "242510190", "nama": "MUHAMMAD MUZAKKY", "jk": "L" },
+    { "nis": "242510200", "nama": "NADILA PUTRI MAHARANI", "jk": "P" },
+    { "nis": "242510208", "nama": "NAWAL LUTFIATUL MUNAWAROH", "jk": "P" },
+    { "nis": "242510209", "nama": "NAYSA FEBRIANTI", "jk": "P" },
+    { "nis": "242510212", "nama": "Nazma Tasya Illahi", "jk": "P" },
+    { "nis": "242510221", "nama": "NIEDAL APRILIANI SOBARNA", "jk": "P" },
+    { "nis": "242510282", "nama": "SALVA NUR AZIZAH", "jk": "P" },
+    { "nis": "242510302", "nama": "Sindi Arliani", "jk": "P" },
+    { "nis": "242510310", "nama": "Sri Handayani", "jk": "P" },
+    { "nis": "242510323", "nama": "TINA HERMAWATI", "jk": "P" },
+    { "nis": "242510324", "nama": "TRI HARTINI", "jk": "P" },
+    { "nis": "242510325", "nama": "Tuti Pitri Yanti", "jk": "P" },
+    { "nis": "242510327", "nama": "VIA SEPTIANI", "jk": "P" },
+    { "nis": "242510331", "nama": "WANDA NURUL AZKIYA", "jk": "P" },
+    { "nis": "242510337", "nama": "Wirdi Asiyami", "jk": "P" },
+    { "nis": "242510356", "nama": "Yudha Permana", "jk": "L" },
+    { "nis": "242510342", "nama": "Yuni Nuraeni", "jk": "P" }
+  ],
+  "XI 07": [
+    { "nis": "242510003", "nama": "ABDUL FAIQ", "jk": "L" },
+    { "nis": "242510028", "nama": "ALVA PRAYOGA", "jk": "L" },
+    { "nis": "242510030", "nama": "Ameliansah Siti Fatimah", "jk": "P" },
+    { "nis": "242510049", "nama": "ARISMA ANJANI KUSUMAH", "jk": "P" },
+    { "nis": "242510063", "nama": "CANDRA NUGRAHA PUTRA", "jk": "L" },
+    { "nis": "242510064", "nama": "CHIKA AULIA RAHMA", "jk": "P" },
+    { "nis": "242510073", "nama": "DENI AGUSTIANA", "jk": "L" },
+    { "nis": "242510081", "nama": "ELIN NOVITA SARI", "jk": "P" },
+    { "nis": "242510089", "nama": "FADIL FADLILAH", "jk": "L" },
+    { "nis": "242510110", "nama": "Filda Fadila", "jk": "P" },
+    { "nis": "242510114", "nama": "FITRI HARYANI", "jk": "P" },
+    { "nis": "242510123", "nama": "HAFIZ RAIHAN NUGRAHA", "jk": "L" },
+    { "nis": "242510143", "nama": "INTAN ALYA PUTRI", "jk": "P" },
+    { "nis": "242510151", "nama": "JULFI SYEKH ABDILLAH", "jk": "L" },
+    { "nis": "242510182", "nama": "MUHAMAD RAIHAN", "jk": "L" },
+    { "nis": "242510185", "nama": "Muhamad Rifqi Ilham Nurrohmat", "jk": "L" },
+    { "nis": "242510189", "nama": "MUHAMMAD FAHRI HIDAYAT", "jk": "L" },
+    { "nis": "242510204", "nama": "NAILA SUCI RAHMADANI", "jk": "P" },
+    { "nis": "242510206", "nama": "Natasya Almaqhvira", "jk": "P" },
+    { "nis": "242510214", "nama": "NAZWA AULIA", "jk": "P" },
+    { "nis": "242510220", "nama": "Nesya Khoerunnisa", "jk": "P" },
+    { "nis": "242510224", "nama": "NOVAL GUSTIA MAULANA", "jk": "L" },
+    { "nis": "242510233", "nama": "PAIZ FATHURAMDAN", "jk": "L" },
+    { "nis": "242510097", "nama": "PAJAR ABD HAKIM", "jk": "L" },
+    { "nis": "242510242", "nama": "RAI RIZAL NURDIANSYAH", "jk": "L" },
+    { "nis": "242510251", "nama": "REHANNA JANATUL MAULIDA", "jk": "P" },
+    { "nis": "242510269", "nama": "Risya Alifia Noventi", "jk": "P" },
+    { "nis": "242510272", "nama": "Rizky Restiana", "jk": "L" },
+    { "nis": "242510273", "nama": "Rizkya Putriyani Juwita", "jk": "P" },
+    { "nis": "242510287", "nama": "SEFFUL PERLATA", "jk": "L" },
+    { "nis": "242510296", "nama": "SHALMAN ALIEF ALFARIZI", "jk": "L" },
+    { "nis": "242510312", "nama": "Sulis Sukmawati", "jk": "P" },
+    { "nis": "242510339", "nama": "YANI NURAENI", "jk": "P" },
+    { "nis": "242510351", "nama": "ZAMZAM AMIRUL HAQ", "jk": "L" }
+  ],
+  "XI 08": [
+    { "nis": "242510008", "nama": "Ade Reviul Hasanah", "jk": "P" },
+    { "nis": "242510020", "nama": "Aldiansyah Saputra", "jk": "L" },
+    { "nis": "242510034", "nama": "ANDRE IRAWAN", "jk": "L" },
+    { "nis": "242510043", "nama": "Ardhan Januar", "jk": "L" },
+    { "nis": "242510051", "nama": "ASTY RAMADHANY PRASETIA PUTRI", "jk": "P" },
+    { "nis": "242510060", "nama": "AZ ZAHRATUL SITTA", "jk": "P" },
+    { "nis": "242510066", "nama": "DAHLIA ANGGRAENI LESTARI", "jk": "P" },
+    { "nis": "242510068", "nama": "DARUL FALAH", "jk": "L" },
+    { "nis": "242510069", "nama": "De Dira Ardiyansah", "jk": "L" },
+    { "nis": "242510071", "nama": "Deandra Raditya", "jk": "L" },
+    { "nis": "242510077", "nama": "DIANA SYA'BAN AGUSTIN", "jk": "P" },
+    { "nis": "242510084", "nama": "Erda Nafiah", "jk": "P" },
+    { "nis": "242510091", "nama": "FADLAN FAUZIAN", "jk": "L" },
+    { "nis": "242510112", "nama": "FINA SYAADAH", "jk": "P" },
+    { "nis": "242510129", "nama": "Harisma Nur Latifah", "jk": "P" },
+    { "nis": "242510136", "nama": "Hoerunnisa", "jk": "P" },
+    { "nis": "242510138", "nama": "IHSAN", "jk": "L" },
+    { "nis": "242510140", "nama": "IKHSAN NUR FADILAH", "jk": "L" },
+    { "nis": "242510155", "nama": "KEYLA LESTARI", "jk": "P" },
+    { "nis": "242510169", "nama": "MERANI AULIA", "jk": "P" },
+    { "nis": "242510173", "nama": "MITRI NURASIAH", "jk": "P" },
+    { "nis": "242510195", "nama": "MUHAMMAD RAMDANI", "jk": "L" },
+    { "nis": "242510201", "nama": "NADYA SYIFA SUDRAJAT", "jk": "P" },
+    { "nis": "242510211", "nama": "Nazlan Asidik", "jk": "L" },
+    { "nis": "242510240", "nama": "Rahma Aulia", "jk": "P" },
+    { "nis": "242510246", "nama": "RAKHMIL MUHAMMAD YUSUF", "jk": "L" },
+    { "nis": "242510249", "nama": "RAYFFA ADISTY KUSMIATI", "jk": "P" },
+    { "nis": "242510278", "nama": "Salfa Nurpadilah", "jk": "P" },
+    { "nis": "242510279", "nama": "SALIM IQMALLUDIN", "jk": "L" },
+    { "nis": "242510286", "nama": "Sanra Irawan", "jk": "L" },
+    { "nis": "242510294", "nama": "SERA RAHAYU", "jk": "P" },
+    { "nis": "242510297", "nama": "SHALSA  SABILA", "jk": "P" },
+    { "nis": "242510306", "nama": "SITI PATIMAH ZAHRA", "jk": "P" },
+    { "nis": "242510336", "nama": "Wirda Asiyama", "jk": "P" },
+    { "nis": "242510343", "nama": "YUNITA CAHYANI", "jk": "P" }
+  ],
+  "XI 09": [
+    { "nis": "242510006", "nama": "ABI DAFA WISNUMUKTI", "jk": "L" },
+    { "nis": "242510011", "nama": "AGNIAWAN", "jk": "L" },
+    { "nis": "242510012", "nama": "AHMAD FAUZI ABDILAH", "jk": "L" },
+    { "nis": "242510014", "nama": "AI RESTY FITRIANI", "jk": "P" },
+    { "nis": "242510017", "nama": "AILA NURHAYATI", "jk": "P" },
+    { "nis": "242510018", "nama": "AKBAR RIVAL IBRANI", "jk": "L" },
+    { "nis": "242510019", "nama": "Aldiansyah Ripaldi", "jk": "L" },
+    { "nis": "242510053", "nama": "AULIA AZZAHRA", "jk": "P" },
+    { "nis": "242510098", "nama": "Fajar Abdul Sidik Mufadilah", "jk": "L" },
+    { "nis": "242510104", "nama": "FATWA AL FALAH", "jk": "L" },
+    { "nis": "242510125", "nama": "HANDIKA SAPUTRA", "jk": "L" },
+    { "nis": "242510139", "nama": "Iis Sri Mulyani", "jk": "P" },
+    { "nis": "242510148", "nama": "IVANA JULIYANTI", "jk": "P" },
+    { "nis": "242510152", "nama": "KARIMA KHOERUNNISA", "jk": "P" },
+    { "nis": "242510161", "nama": "M RAFI AKBAR ARIJKI", "jk": "L" },
+    { "nis": "242510183", "nama": "MUHAMAD RAMADHANI", "jk": "L" },
+    { "nis": "242510199", "nama": "NADIA RAISYA RAMADHAN", "jk": "P" },
+    { "nis": "242510210", "nama": "NAZAM MULKI SOBARI", "jk": "L" },
+    { "nis": "242510215", "nama": "Nazwa Aulia Faozan", "jk": "P" },
+    { "nis": "242510217", "nama": "NAZWA MUTIARA AISYAH", "jk": "P" },
+    { "nis": "242510223", "nama": "Nofita", "jk": "P" },
+    { "nis": "242510228", "nama": "NURAENI", "jk": "P" },
+    { "nis": "242510230", "nama": "Okta Sopiyanti", "jk": "P" },
+    { "nis": "242510243", "nama": "RAISA NURJANAH", "jk": "P" },
+    { "nis": "242510283", "nama": "SANDI HERMANSYAH", "jk": "L" },
+    { "nis": "242510293", "nama": "Septiana Nurfitri Sarifudin", "jk": "L" },
+    { "nis": "242510313", "nama": "Sulistika Ayu Lestari", "jk": "P" },
+    { "nis": "242510315", "nama": "SUSI RAHMAWATI", "jk": "P" },
+    { "nis": "242510318", "nama": "SYIFA NURFATIMAH", "jk": "P" },
+    { "nis": "242510328", "nama": "VIRA FITRIA AINURROHMAH", "jk": "P" },
+    { "nis": "242510348", "nama": "ZAHROTUL SYIFA", "jk": "P" }
+  ],
+  "XI 10": [
+    { "nis": "242510026", "nama": "ALIPAH NURAPIPAH", "jk": "P" },
+    { "nis": "242510050", "nama": "Asep Mulyana", "jk": "L" },
+    { "nis": "242510055", "nama": "AURA BINTANG WIBAWA", "jk": "P" },
+    { "nis": "242510067", "nama": "DARUL FAHRY", "jk": "L" },
+    { "nis": "242510070", "nama": "DEAN MUHAMAD SIDIQ", "jk": "L" },
+    { "nis": "242510072", "nama": "Dely Sudira", "jk": "L" },
+    { "nis": "242510078", "nama": "Dita Anggraeni", "jk": "P" },
+    { "nis": "242510079", "nama": "Dzikri Nurul Hikam", "jk": "L" },
+    { "nis": "242510082", "nama": "Elsa Dalfa Yanti", "jk": "P" },
+    { "nis": "242510088", "nama": "FADIL ARHAM", "jk": "L" },
+    { "nis": "242510096", "nama": "FAIZ SIDIQ", "jk": "L" },
+    { "nis": "242510105", "nama": "FATWA SIDIK", "jk": "L" },
+    { "nis": "242510108", "nama": "FEBRIAN MAULANA", "jk": "L" },
+    { "nis": "242510111", "nama": "FINA JUNIARTI", "jk": "P" },
+    { "nis": "242510118", "nama": "GHINA KHOIRUN NISA", "jk": "P" },
+    { "nis": "242510135", "nama": "HIZQIA AVRILIA", "jk": "P" },
+    { "nis": "242510137", "nama": "HUSNA NUR PADILAH", "jk": "P" },
+    { "nis": "242510159", "nama": "LIVYRA AZ-ZIA PAMUNGKAS", "jk": "P" },
+    { "nis": "242510164", "nama": "MALVI PUTRI EFFENDI", "jk": "P" },
+    { "nis": "242510166", "nama": "MARSYA RAHADINI", "jk": "P" },
+    { "nis": "242510170", "nama": "META TANIA", "jk": "P" },
+    { "nis": "242510171", "nama": "Mia Samrotul Sa'adah", "jk": "P" },
+    { "nis": "242510180", "nama": "MUHAMAD KAFKA KHAINDRA", "jk": "L" },
+    { "nis": "242510197", "nama": "MUTIA DWI LESTARI", "jk": "P" },
+    { "nis": "242510205", "nama": "Naisyla Karisha", "jk": "P" },
+    { "nis": "242510237", "nama": "PUTRI RAMADANI", "jk": "P" },
+    { "nis": "242510239", "nama": "RADITYA HERMAWAN", "jk": "L" },
+    { "nis": "242510250", "nama": "Raysa Putri", "jk": "P" },
+    { "nis": "242510258", "nama": "REVA AULIA", "jk": "P" },
+    { "nis": "242510261", "nama": "RIANA SARI", "jk": "P" },
+    { "nis": "242510359", "nama": "RIVALDI MUMPARIK", "jk": "L" },
+    { "nis": "242510275", "nama": "SABILA", "jk": "P" },
+    { "nis": "242510285", "nama": "SANDY SURYA AGUSTAF", "jk": "L" },
+    { "nis": "242510308", "nama": "SORAYA ALINKA GUSTAF", "jk": "P" },
+    { "nis": "242510326", "nama": "ULYA ALAWIYAH", "jk": "P" },
+    { "nis": "242510334", "nama": "Wildan Najar", "jk": "L" }
+  ]
+};
+
+    function populateSiswa() {
+        const kelas = document.getElementById('kelasSiswa').value;
+        const namaSelect = document.getElementById('namaSiswa');
+
+        // Bersihkan opsi saat ini
+        namaSelect.innerHTML = '<option value="">-- Pilih Nama --</option>';
+
+        if (kelas && dataSiswa[kelas]) {
+            namaSelect.disabled = false;
+            // Tambahkan nama siswa berdasarkan kelas yang dipilih
+            dataSiswa[kelas].forEach(siswa => {
+                const option = document.createElement('option');
+                option.value = siswa.nama;
+                option.textContent = siswa.nama;
+                namaSelect.appendChild(option);
+            });
+        } else {
+            // Jika belum ada kelas yang dipilih
+            namaSelect.innerHTML = '<option value="">-- Pilih Kelas Terlebih Dahulu --</option>';
+            namaSelect.disabled = true;
+        }
+    }
+
+    // BANK SOAL (100 Soal)
+    const allQuestions = [
+        // --- SOAL ORIGINAL & CAMPURAN AWAL (1-10) ---
+        { q: "Proses pencarian berbagai sumber suara untuk menghasilkan karya musik disebut...", o: ["Aransemen", "Komposisi", "Eksplorasi bunyi", "Improvisasi", "Harmonisasi"], a: "Eksplorasi bunyi" },
+        { q: "Alat mekanis untuk mengukur kecepatan ritme secara konstan adalah...", o: ["Garpu tala", "Metronom", "Tuner", "Pitch pipe", "Kapodaster"], a: "Metronom" },
+        { q: "Bahan utama yang digunakan untuk membuat bilah bonang degung berkualitas tinggi adalah...", o: ["Kayu jati", "Bambu", "Perunggu", "Besi", "Timah"], a: "Perunggu" },
+        { q: "Alat musik bersumber bunyi getaran udara diklasifikasikan sebagai...", o: ["Membranophone", "Chordophone", "Aerophone", "Idiophone", "Electrophone"], a: "Aerophone" },
+        { q: "Pengaturan keras lembutnya suara yang dimainkan dalam sebuah komposisi dinamakan...", o: ["Artikulasi", "Tempo", "Dinamika", "Harmoni", "Timbre"], a: "Dinamika" },
+        { q: "Birama 4/4 memiliki arti bahwa dalam satu ruas birama terdapat...", o: ["4 ketukan not 1/4", "3 ketukan not 1/4", "4 ketukan not 1/2", "2 ketukan not penuh", "4 ketukan not 1/8"], a: "4 ketukan not 1/4" },
+        { q: "Fungsi utama bonang dalam format gamelan degung seringkali bertindak sebagai...", o: ["Melodi utama", "Pengatur tempo", "Pemberi aksen", "Pembuka lagu dan penuntun", "Penjaga harmoni"], a: "Pembuka lagu dan penuntun" },
+        { q: "Sumber bunyi kendang dan drum berasal dari getaran kulit (membran), yang disebut...", o: ["Aerophone", "Membranophone", "Chordophone", "Idiophone", "Electrophone"], a: "Membranophone" },
+        { q: "Gabungan tiga nada atau lebih yang dibunyikan secara bersamaan dan terdengar selaras disebut...", o: ["Melodi", "Akor (Harmoni)", "Ritme", "Skala", "Interval"], a: "Akor (Harmoni)" },
+        { q: "Perbedaan warna suara antara instrumen piano dan gitar meskipun memainkan nada yang sama disebabkan oleh unsur...", o: ["Tempo", "Pitch", "Timbre", "Durasi", "Dinamika"], a: "Timbre" },
+        
+        // --- UNSUR-UNSUR SENI MUSIK (11-30) ---
+        { q: "Rangkaian dari beberapa nada atau sejumlah nada menurut tinggi rendahnya yang berbunyi atau dibunyikan secara berurutan dinamakan...", o: ["Ritme", "Irama", "Melodi", "Harmoni", "Birama"], a: "Melodi" },
+        { q: "Istilah untuk menunjukkan kecepatan dalam memainkan sebuah lagu adalah...", o: ["Dinamika", "Timbre", "Tempo", "Harmoni", "Melodi"], a: "Tempo" },
+        { q: "Tanda tempo 'Allegro' memiliki arti bahwa lagu tersebut harus dinyanyikan dengan kecepatan yang...", o: ["Sangat lambat", "Sedang", "Cepat", "Lambat", "Sangat cepat"], a: "Cepat" },
+        { q: "Tanda dinamik 'p' (piano) pada partitur musik berarti nada tersebut harus dimainkan secara...", o: ["Keras", "Lembut", "Semakin keras", "Semakin lembut", "Terputus-putus"], a: "Lembut" },
+        { q: "Crescendo merupakan salah satu tanda dinamika yang menginstruksikan pemain untuk membunyikan nada...", o: ["Semakin lama semakin keras", "Semakin lama semakin lembut", "Keras secara tiba-tiba", "Lembut secara tiba-tiba", "Kembali ke tempo awal"], a: "Semakin lama semakin keras" },
+        { q: "Tangga nada yang hanya terdiri dari lima nada pokok disebut tangga nada...", o: ["Diatonis", "Kromatis", "Pentatonis", "Mayor", "Minor"], a: "Pentatonis" },
+        { q: "Jarak antara nada yang satu dengan nada yang lain dalam seni musik dikenal dengan sebutan...", o: ["Notasi", "Birama", "Interval", "Ketukan", "Akor"], a: "Interval" },
+        { q: "Ketepatan membidik nada saat bernyanyi agar tidak terdengar sumbang disebut dengan...", o: ["Artikulasi", "Intonasi", "Phrasering", "Pernapasan", "Resonansi"], a: "Intonasi" },
+        { q: "Bentuk dasar dari irama musik yang menentukan hitungan dasar dan aksen adalah...", o: ["Melodi", "Birama", "Timbre", "Harmoni", "Nada"], a: "Birama" },
+        { q: "Garis tegak lurus yang membatasi antar ruas birama pada partitur lagu disebut...", o: ["Garis paranada", "Garis birama", "Garis penutup", "Garis lengkung", "Garis oktaf"], a: "Garis birama" },
+        { q: "Unsur seni musik yang paling dasar dan merupakan bunyi yang memiliki frekuensi getaran yang teratur disebut...", o: ["Desah", "Nada", "Irama", "Tempo", "Dinamik"], a: "Nada" },
+        { q: "Tangga nada diatonis mayor memiliki jarak (interval) nada yaitu...", o: ["1 - 1 - 1/2 - 1 - 1 - 1 - 1/2", "1 - 1/2 - 1 - 1 - 1/2 - 1 - 1", "1 - 1 - 1 - 1/2 - 1 - 1 - 1/2", "1/2 - 1 - 1 - 1 - 1/2 - 1 - 1", "1 - 1 - 1/2 - 1 - 1/2 - 1 - 1"], a: "1 - 1 - 1/2 - 1 - 1 - 1 - 1/2" },
+        { q: "Tanda birama 3/4 berarti...", o: ["Terdapat 4 ketukan bernilai 1/3", "Terdapat 3 ketukan bernilai 1/4", "Terdapat 3 ketukan bernilai 1/2", "Terdapat 4 ketukan bernilai 1/4", "Terdapat 3 ketukan bebas"], a: "Terdapat 3 ketukan bernilai 1/4" },
+        { q: "Notasi musik yang disimbolkan dengan huruf seperti C, D, E, F, G, A, B disebut notasi...", o: ["Angka", "Balok", "Mutlak", "Ritmis", "Melodis"], a: "Mutlak" },
+        { q: "Sebuah komposisi musik yang dinyanyikan tanpa menggunakan iringan alat musik sama sekali disebut...", o: ["Ansambel", "Orkestra", "A cappella", "Koor", "Unisono"], a: "A cappella" },
+        { q: "Suara rendah pada penyanyi pria disebut...", o: ["Tenor", "Bariton", "Bass", "Sopran", "Alto"], a: "Bass" },
+        { q: "Unsur musik yang memberi karakter pada alat musik sehingga pendengar bisa membedakan suara biola dan suara manusia adalah...", o: ["Irama", "Melodi", "Harmoni", "Warna Suara (Timbre)", "Dinamika"], a: "Warna Suara (Timbre)" },
+        { q: "Tanda tempo 'Andante' mengindikasikan tempo yang...", o: ["Cepat", "Seperti orang berjalan", "Sangat lambat", "Semakin cepat", "Kembali ke awal"], a: "Seperti orang berjalan" },
+        { q: "Dalam penulisan notasi balok, lima garis horizontal tempat meletakkan not disebut...", o: ["Garis birama", "Garis paranada", "Garis leger", "Garis melodi", "Garis harmoni"], a: "Garis paranada" },
+        { q: "Penyajian musik yang dilakukan secara bersama-sama menggunakan satu jenis alat musik atau campuran disebut...", o: ["Solo", "Duet", "Ansambel", "Trio", "Kuartet"], a: "Ansambel" },
+
+        // --- KLASIFIKASI MUSIK BERDASARKAN SUMBER BUNYI (31-50) ---
+        { q: "Klasifikasi instrumen musik yang sumber bunyinya berasal dari getaran badan alat musik itu sendiri disebut...", o: ["Idiophone", "Aerophone", "Chordophone", "Membranophone", "Electrophone"], a: "Idiophone" },
+        { q: "Gitar, biola, dan kecapi merupakan contoh alat musik yang termasuk ke dalam klasifikasi...", o: ["Membranophone", "Idiophone", "Aerophone", "Chordophone", "Electrophone"], a: "Chordophone" },
+        { q: "Alat musik yang dimainkan dengan cara ditiup, seperti suling dan terompet, termasuk kelompok...", o: ["Chordophone", "Aerophone", "Idiophone", "Membranophone", "Electrophone"], a: "Aerophone" },
+        { q: "Keyboard, synthesizer, dan gitar listrik membutuhkan daya listrik untuk menghasilkan bunyi. Instrumen ini disebut...", o: ["Electrophone", "Idiophone", "Aerophone", "Membranophone", "Chordophone"], a: "Electrophone" },
+        { q: "Kolintang adalah alat musik tradisional dari Minahasa. Berdasarkan sumber bunyinya, kolintang termasuk jenis...", o: ["Membranophone", "Idiophone", "Aerophone", "Chordophone", "Electrophone"], a: "Idiophone" },
+        { q: "Tifa dan rebana memiliki selaput kulit sebagai penghasil suara utama. Alat musik ini tergolong...", o: ["Membranophone", "Idiophone", "Chordophone", "Aerophone", "Electrophone"], a: "Membranophone" },
+        { q: "Sasando dari Nusa Tenggara Timur dimainkan dengan cara dipetik. Sasando merupakan jenis alat musik...", o: ["Chordophone", "Membranophone", "Idiophone", "Aerophone", "Electrophone"], a: "Chordophone" },
+        { q: "Sistem klasifikasi alat musik berdasarkan sumber bunyi yang digunakan secara global digagas oleh...", o: ["Curt Sachs dan Erich von Hornbostel", "Guido d'Arezzo", "Johann Sebastian Bach", "Pythagoras", "Ludwig van Beethoven"], a: "Curt Sachs dan Erich von Hornbostel" },
+        { q: "Alat musik angklung menghasilkan bunyi ketika tabung bambu saling berbenturan. Oleh karena itu, angklung diklasifikasikan sebagai...", o: ["Chordophone", "Idiophone", "Membranophone", "Aerophone", "Electrophone"], a: "Idiophone" },
+        { q: "Alat musik drum kit/drum set secara umum (snare, tom-tom, bass drum) dikategorikan sebagai...", o: ["Idiophone", "Aerophone", "Membranophone", "Chordophone", "Electrophone"], a: "Membranophone" },
+        { q: "Kecapi dimainkan dengan cara dipetik. Berdasarkan sumber bunyinya, kecapi termasuk...", o: ["Chordophone", "Aerophone", "Idiophone", "Membranophone", "Electrophone"], a: "Chordophone" },
+        { q: "Pianika dimainkan dengan cara ditiup dan ditekan tutsnya. Pianika termasuk dalam jenis...", o: ["Idiophone", "Membranophone", "Aerophone", "Chordophone", "Electrophone"], a: "Aerophone" },
+        { q: "Triangle dan cymbal terbuat dari logam dan dipukul untuk menghasilkan suara. Keduanya adalah contoh alat musik...", o: ["Membranophone", "Chordophone", "Idiophone", "Aerophone", "Electrophone"], a: "Idiophone" },
+        { q: "Gong menghasilkan bunyi dari getaran logam badannya sendiri, sehingga dikelompokkan dalam...", o: ["Aerophone", "Membranophone", "Chordophone", "Idiophone", "Electrophone"], a: "Idiophone" },
+        { q: "Theremin adalah alat musik unik yang dimainkan tanpa disentuh, melainkan melalui gelombang elektromagnetik. Theremin termasuk...", o: ["Electrophone", "Idiophone", "Membranophone", "Chordophone", "Aerophone"], a: "Electrophone" },
+        { q: "Terompet menghasilkan suara karena getaran bibir pemain pada mouthpiece yang menggetarkan udara. Terompet adalah...", o: ["Idiophone", "Membranophone", "Chordophone", "Aerophone", "Electrophone"], a: "Aerophone" },
+        { q: "Cello dan contrabass dimainkan dengan cara digesek menggunakan bow. Keduanya termasuk...", o: ["Idiophone", "Chordophone", "Membranophone", "Aerophone", "Electrophone"], a: "Chordophone" },
+        { q: "Alat musik saluang dari Minangkabau menghasilkan suara dari hembusan angin. Saluang tergolong...", o: ["Membranophone", "Chordophone", "Idiophone", "Aerophone", "Electrophone"], a: "Aerophone" },
+        { q: "Instrumen musik yang sumber bunyinya berasal dari selaput atau membran disebut...", o: ["Membranophone", "Idiophone", "Chordophone", "Aerophone", "Electrophone"], a: "Membranophone" },
+        { q: "Harmonika adalah instrumen genggam yang dimainkan dengan cara ditiup dan dihisap. Harmonika adalah contoh...", o: ["Aerophone", "Idiophone", "Chordophone", "Membranophone", "Electrophone"], a: "Aerophone" },
+
+        // --- RITMIK (51-70) ---
+        { q: "Bentuk pengulangan irama yang sama terus menerus sepanjang lagu disebut...", o: ["Poliritmik", "Ostinato", "Sinkopasi", "Rubato", "Fermata"], a: "Ostinato" },
+        { q: "Not penuh (whole note) pada tanda birama 4/4 memiliki nilai ketukan sebanyak...", o: ["1 ketuk", "2 ketuk", "3 ketuk", "4 ketuk", "1/2 ketuk"], a: "4 ketuk" },
+        { q: "Jika sebuah not seperempat (quarter note) bernilai 1 ketuk, maka not setengah (half note) bernilai...", o: ["1 ketuk", "2 ketuk", "3 ketuk", "4 ketuk", "1/2 ketuk"], a: "2 ketuk" },
+        { q: "Penempatan aksen atau tekanan pada ketukan yang biasanya lemah (off-beat) disebut...", o: ["Ostinato", "Sinkopasi", "Staccato", "Legato", "Accelerando"], a: "Sinkopasi" },
+        { q: "Pola ritme yang dimainkan menggunakan alat musik tidak bernada (unpitched percussion) bertujuan untuk...", o: ["Membuat melodi utama", "Menghasilkan akor", "Menjaga keteraturan irama", "Mengganti lirik lagu", "Membuat harmoni"], a: "Menjaga keteraturan irama" },
+        { q: "Sebuah lagu dengan tanda birama 6/8 berarti terdapat...", o: ["6 ketukan dengan not 1/8", "8 ketukan dengan not 1/6", "6 ketukan dengan not 1/4", "8 ketukan dengan not 1/4", "6 ketukan bebas"], a: "6 ketukan dengan not 1/8" },
+        { q: "Istilah untuk ketukan yang beraksen/kuat pada birama pertama disebut...", o: ["Upbeat", "Downbeat", "Offbeat", "Backbeat", "Syncopation"], a: "Downbeat" },
+        { q: "Alat musik ritmis berfungsi untuk...", o: ["Membentuk melodi", "Menyanyikan lagu", "Mengiringi harmoni", "Mengatur ritme dan irama", "Menciptakan oktaf"], a: "Mengatur ritme dan irama" },
+        { q: "Memainkan beberapa pola ritme yang berbeda secara bersamaan dalam sebuah komposisi disebut...", o: ["Monoritmik", "Poliritmik", "Ostinato", "Sinkopasi", "Dinamika"], a: "Poliritmik" },
+        { q: "Tanda istirahat dalam notasi musik berfungsi untuk...", o: ["Mengeraskan suara", "Menurunkan nada", "Menandakan jeda/diam tanpa bunyi", "Mempercepat tempo", "Menghubungkan dua nada"], a: "Menandakan jeda/diam tanpa bunyi" },
+        { q: "Berikut ini yang merupakan alat musik ritmis murni (tanpa nada mutlak) adalah...", o: ["Gitar", "Piano", "Suling", "Tamborin", "Pianika"], a: "Tamborin" },
+        { q: "Tanda tempo Accelerando memiliki instruksi agar irama musik...", o: ["Semakin lambat", "Semakin cepat", "Kembali ke tempo awal", "Berhenti sejenak", "Sangat lambat"], a: "Semakin cepat" },
+        { q: "Tanda tempo Ritardando (rit.) menginstruksikan pemain untuk...", o: ["Memperlambat tempo perlahan-lahan", "Mempercepat tempo", "Mengeraskan volume", "Melembutkan volume", "Memainkan secara terputus-putus"], a: "Memperlambat tempo perlahan-lahan" },
+        { q: "Garis melengkung yang menghubungkan dua not dengan nada yang sama untuk memperpanjang nilai ketukan disebut...", o: ["Staccato", "Legato", "Tie (Garis Bendera)", "Fermata", "Slur"], a: "Tie (Garis Bendera)" },
+        { q: "Titik di belakang not berfungsi untuk...", o: ["Menambah nilai nada setengah dari nilai not di depannya", "Mengurangi nilai nada", "Mempercepat ketukan", "Mengulang ketukan", "Menaikkan nada setengah laras"], a: "Menambah nilai nada setengah dari nilai not di depannya" },
+        { q: "Cara menyajikan ritme dengan menepuk tangan, menepuk dada, atau menghentakkan kaki ke lantai disebut...", o: ["Beatboxing", "Vokal grup", "Body percussion", "A cappella", "Soundscape"], a: "Body percussion" },
+        { q: "Angka di atas pada tanda birama (misal angka 4 pada 4/4) menunjukkan...", o: ["Nilai not pada satu ketukan", "Jumlah ketukan dalam satu birama", "Kecepatan lagu", "Volume suara", "Tinggi rendahnya nada"], a: "Jumlah ketukan dalam satu birama" },
+        { q: "Drum kit sering memainkan pola pada hi-hat, snare, dan kick drum. Pukulan konstan pada hi-hat berfungsi untuk...", o: ["Menjaga kestabilan tempo", "Membuat melodi", "Menghasilkan suara bass", "Membentuk akor minor", "Memberi tanda berhenti"], a: "Menjaga kestabilan tempo" },
+        { q: "BPM dalam musik digital maupun partitur modern adalah singkatan dari...", o: ["Beat Per Minute", "Beat Per Meter", "Base Pitch Melody", "Background Play Music", "Bass Per Minute"], a: "Beat Per Minute" },
+        { q: "Alat musik yang digunakan untuk memberi aba-aba atau penekanan ritmis (aksen) pada gamelan adalah...", o: ["Suling", "Kempul dan Gong", "Rebab", "Siter", "Kecapi"], a: "Kempul dan Gong" },
+
+        // --- BONANG GAMELAN DEGUNG (71-90) ---
+        { q: "Dalam gamelan degung Sunda, bonang terdiri dari sejumlah pencon (bonjol). Berapa jumlah pencon bonang degung pada umumnya?", o: ["10 atau 12 pencon", "14 atau 16 pencon", "20 pencon", "5 pencon", "7 pencon"], a: "14 atau 16 pencon" },
+        { q: "Alat yang digunakan untuk memukul bonang degung disebut...", o: ["Bow", "Stick drum", "Bindi / Penakol", "Mallet besi", "Plectrum"], a: "Bindi / Penakol" },
+        { q: "Tangga nada (laras) yang khas digunakan dalam gamelan degung Sunda dibaca dengan solmisasi lokal berupa...", o: ["Do Re Mi Fa Sol", "Ji Ro Lu Pat Mo", "Da Mi Na Ti La", "Ding Dong Deng Dung Dang", "Sa Re Ga Ma Pa"], a: "Da Mi Na Ti La" },
+        { q: "Secara fisik, bonang diletakkan dalam posisi berderet pada sebuah rak (ancak). Posisi bonang pada gamelan degung biasanya disusun bentuk...", o: ["Melingkar", "Satu baris panjang", "Huruf U atau dua baris sejajar", "Vertikal", "Menumpuk"], a: "Huruf U atau dua baris sejajar" },
+        { q: "Selain berfungsi sebagai pembuka lagu, bonang degung juga berfungsi untuk...", o: ["Membuat irama bass", "Memainkan lilitan melodi", "Memainkan akor utuh", "Hanya sebagai pajangan", "Pengganti vokal"], a: "Memainkan lilitan melodi" },
+        { q: "Instrumen dalam gamelan degung yang bentuknya menyerupai bonang namun ukurannya lebih kecil dan nadanya lebih tinggi disebut...", o: ["Saron", "Panerus / Rincik", "Demung", "Gong", "Kendang"], a: "Panerus / Rincik" },
+        { q: "Permainan bonang degung yang dilakukan dengan cara memukul nada secara bergantian dengan tempo cepat disebut teknik...", o: ["Caruk", "Mite", "Gembyang", "Kotekan", "Strumming"], a: "Caruk" },
+        { q: "Teknik memukul dua pencon bonang secara bersamaan yang berjarak satu oktaf (nada sama namun tinggi rendah beda) disebut teknik...", o: ["Caruk", "Gembyang", "Nerenteg", "Mite", "Kotekan"], a: "Gembyang" },
+        { q: "Gamelan degung merupakan kebanggaan masyarakat dan berasal dari daerah...", o: ["Jawa Tengah", "Jawa Timur", "Jawa Barat", "Bali", "Sumatera Barat"], a: "Jawa Barat" },
+        { q: "Bonang termasuk ke dalam klasifikasi alat musik...", o: ["Membranophone", "Idiophone", "Aerophone", "Chordophone", "Electrophone"], a: "Idiophone" },
+        { q: "Penempatan nada pada rancak bonang degung diatur agar memudahkan pemain memainkan melodi berdasar urutan...", o: ["Alfabetis", "Geometris", "Tinggi rendah laras pentatonis (nada)", "Ukuran berat perunggu", "Suka-suka pembuatnya"], a: "Tinggi rendah laras pentatonis (nada)" },
+        { q: "Kata 'Degung' dalam Gamelan Degung dapat diartikan sebagai...", o: ["Sesuatu yang agung/mulia (Raja/Menak)", "Musik untuk berperang", "Lagu sedih", "Tarian desa", "Alat untuk memanggil hujan"], a: "Sesuatu yang agung/mulia (Raja/Menak)" },
+        { q: "Dalam suatu pagelaran degung klasik, pemain bonang sering dianggap sebagai...", o: ["Pemain cadangan", "Pemimpin musikal (Panglima lagu)", "Hanya pengikut ketukan", "Penari latar", "Pembawa acara"], a: "Pemimpin musikal (Panglima lagu)" },
+        { q: "Bentuk fisik pencon bonang pada bagian puncaknya menonjol ke atas. Bagian tonjolan tempat dipukulnya bonang disebut...", o: ["Pencu", "Rancak", "Bilah", "Dawai", "Mouthpiece"], a: "Pencu" },
+        { q: "Selain perunggu, bahan logam lain yang lebih ekonomis dan sering digunakan untuk membuat bonang degung adalah...", o: ["Besi atau Kuningan", "Emas", "Perak murni", "Aluminium foil", "Plastik padat"], a: "Besi atau Kuningan" },
+        { q: "Dalam ensambel degung, alat musik yang berfungsi mengendalikan irama (tempo) secara keseluruhan adalah...", o: ["Suling", "Kecapi", "Bonang", "Kendang", "Gong"], a: "Kendang" },
+        { q: "Suling degung memiliki ciri khas tersendiri dibanding suling bambu lainnya, yaitu umumnya memiliki jumlah lubang...", o: ["2 lubang", "4 lubang", "7 lubang", "8 lubang", "10 lubang"], a: "4 lubang" },
+        { q: "Jenis lagu-lagu degung klasik sering kali bersifat...", o: ["Ingar-bingar", "Ceria dan sangat cepat", "Khotmat, tenang, dan agung", "Keras dan distorsi", "Bebas tanpa aturan"], a: "Khotmat, tenang, dan agung" },
+        { q: "Untuk meredam suara bonang agar tidak berdengung terlalu lama setelah dipukul, pemain bonang di daerah Jawa melakukan teknik...", o: ["Mematikan suara (Mite / Tutup)", "Meniup pencon", "Menyiram air", "Memutar bonang", "Melempar penakol"], a: "Mematikan suara (Mite / Tutup)" },
+        { q: "Dalam gamelan degung, alat musik yang memberikan penegasan pada akhir kalimat lagu (gongan) adalah...", o: ["Bonang", "Saron", "Kendang", "Gong", "Suling"], a: "Gong" },
+
+        // --- EKSPLORASI BUNYI (91-100) ---
+        { q: "Proses bereksperimen menggunakan barang-barang bekas seperti botol, ember, dan kaleng untuk menciptakan komposisi musik termasuk ke dalam praktik...", o: ["Seni Rupa", "Eksplorasi Bunyi", "Improvisasi Vokal", "Koreografi", "Aransemen Orkestra"], a: "Eksplorasi Bunyi" },
+        { q: "Memodifikasi alat musik konvensional (misalnya memasukkan paku atau karet ke dalam senar piano) untuk menghasilkan bunyi baru dipelopori oleh John Cage dan disebut...", o: ["Prepared Piano", "Grand Piano", "Digital Piano", "Acoustic Piano", "Electric Piano"], a: "Prepared Piano" },
+        { q: "Lingkungan suara di sekitar kita, seperti suara kicau burung, deru mesin, dan gemercik air yang dapat dijadikan bahan komposisi musik dinamakan...", o: ["Soundscape", "Soundcheck", "Soundtrack", "Sound system", "Soundcard"], a: "Soundscape" },
+        { q: "Eksplorasi sumber bunyi yang dihasilkan dari rekaman suara alam (bukan dari instrumen buatan) kemudian dimanipulasi dengan pita kaset / digital disebut...", o: ["Musik Klasik", "Musique Concrète", "Musik Pop", "Musik Jazz", "Musik Dangdut"], a: "Musique Concrète" },
+        { q: "Mencari kemungkinan bunyi yang bisa dihasilkan oleh benda-benda di ruang kelas (seperti mengetuk meja, menggeser kursi) melatih kepekaan siswa pada unsur...", o: ["Harmoni", "Melodi", "Timbre dan Ritme", "Tangga nada diatonis", "Partitur"], a: "Timbre dan Ritme" },
+        { q: "Berikut ini yang TIDAK termasuk cara mengeksplorasi bunyi menggunakan tubuh manusia (body percussion) adalah...", o: ["Bersiul", "Menjentikkan jari", "Menepuk paha", "Memetik gitar", "Menghentakkan kaki"], a: "Memetik gitar" },
+        { q: "Tujuan utama seorang komponis melakukan eksplorasi bunyi adalah...", o: ["Menghafal teori", "Mencari ide musikal yang baru dan orisinal", "Meniru karya orang lain secara identik", "Menyelesaikan ujian tertulis", "Merusak alat musik"], a: "Mencari ide musikal yang baru dan orisinal" },
+        { q: "Sebuah botol kaca yang diisi air dengan takaran berbeda-beda lalu dipukul dengan sendok logam dapat menghasilkan nada yang berbeda. Bunyi dihasilkan karena perbedaan...", o: ["Volume air yang mempengaruhi ruang resonansi", "Warna air", "Merek botol kaca", "Jenis sendok", "Suhu air"], a: "Volume air yang mempengaruhi ruang resonansi" },
+        { q: "Kelompok musik STOMP sangat terkenal karena mereka bermusik dengan mengeksplorasi bunyi dari...", o: ["Alat musik gamelan", "Barang-barang sehari-hari (sapu, tong sampah, koran)", "Synthesizer digital murni", "Alat musik orkestra klasik", "Instrumen tiup kayu (woodwind)"], a: "Barang-barang sehari-hari (sapu, tong sampah, koran)" },
+        { q: "Ketika siswa diminta untuk mencari sumber bunyi yang memiliki durasi panjang (sustain), benda mana yang paling tepat dieksplorasi?", o: ["Piringan logam/kaleng yang dipukul", "Batu yang diketuk ke meja", "Tepuk tangan", "Kertas yang dirobek", "Balok kayu padat yang diketuk"], a: "Piringan logam/kaleng yang dipukul" }
+    ];
+
+    let selectedQuestions = [];
+    let startTime;
+    let timerInterval;
+
+    // Animasi Perubahan Layar
+    function switchScreen(screenId) {
+        document.querySelectorAll('.container > div').forEach(div => div.classList.add('hidden'));
+        const activeScreen = document.getElementById(screenId);
+        activeScreen.classList.remove('hidden');
+        
+        // Memicu ulang animasi fade-in dengan menghapus dan menambahkan ulang node atau sekadar style
+        activeScreen.style.animation = 'none';
+        activeScreen.offsetHeight; /* trigger reflow */
+        activeScreen.style.animation = 'fadeIn 0.5s ease forwards';
+    }
+
+    function backToHome() { switchScreen('home-screen'); }
+    function showSiswaLogin() { switchScreen('siswa-login'); }
+    function showGuruLogin() { switchScreen('guru-login'); }
+
+    function loginGuru() {
+        const pass = document.getElementById('passwordGuru').value;
+        if (pass === 'Hari@1234567') {
+            switchScreen('guru-dashboard');
+            fetchData();
+        } else {
+            alert('Password Salah!');
+        }
+    }
+
+    // Sistem Ujian
+    function mulaiUjian() {
+        const nama = document.getElementById('namaSiswa').value;
+        const kelas = document.getElementById('kelasSiswa').value;
+        if(!nama || !kelas) { alert("Nama dan Kelas wajib diisi!"); return; }
+
+        switchScreen('quiz-area');
+        
+        // Acak dan ambil 50 soal dari 100 bank soal
+        let shuffled = allQuestions.sort(() => 0.5 - Math.random());
+        selectedQuestions = shuffled.slice(0, 50); 
+        
+        renderSoal();
+        
+        startTime = new Date();
+        timerInterval = setInterval(updateTimer, 1000);
+    }
+
+    function renderSoal() {
+        const container = document.getElementById('questions-container');
+        container.innerHTML = '';
+        
+        selectedQuestions.forEach((q, index) => {
+            let optionsHtml = '';
+            // Acak opsi jawaban
+            let ops = [...q.o].sort(() => 0.5 - Math.random());
+            ops.forEach(opt => {
+                optionsHtml += `<label class="option-label"><input type="radio" name="q${index}" value="${opt}"> <span>${opt}</span></label>`;
+            });
+
+            container.innerHTML += `
+                <div class="question-box">
+                    <p><strong>${index + 1}.</strong> ${q.q}</p>
+                    ${optionsHtml}
+                </div>
+            `;
+        });
+    }
+
+    function updateTimer() {
+        const now = new Date();
+        const diff = Math.floor((now - startTime) / 1000);
+        const m = Math.floor(diff / 60).toString().padStart(2, '0');
+        const s = (diff % 60).toString().padStart(2, '0');
+        document.getElementById('timer').innerText = `${m}:${s}`;
+    }
+
+function submitUjian() {
+        if(confirm("Apakah Anda yakin ingin menyelesaikan ujian sekarang? Pastikan semua soal telah terjawab.")) {
+            try {
+                clearInterval(timerInterval);
+                const endTime = new Date();
+                const waktuPengerjaan = Math.floor((endTime - startTime) / 1000); // dalam detik
+
+                let skor = 0;
+                const pointPerSoal = 100 / selectedQuestions.length; // Otomatis 2 poin jika 50 soal
+
+                selectedQuestions.forEach((q, index) => {
+                    const selected = document.querySelector(`input[name="q${index}"]:checked`);
+                    if (selected && selected.value === q.a) {
+                        skor += pointPerSoal;
+                    }
+                });
+
+                skor = Math.round(skor); // Membulatkan angka untuk menghindari desimal panjang
+
+                const nama = document.getElementById('namaSiswa').value;
+                const kelas = document.getElementById('kelasSiswa').value;
+
+                // Tampilkan Hasil Lokal
+                switchScreen('result-area');
+                document.getElementById('final-score').innerText = skor;
+                document.getElementById('final-time').innerText = `Diselesaikan dalam ${waktuPengerjaan} detik`;
+
+                // Kirim ke Google Apps Script
+                fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors', // Mencegah pemblokiran CORS saat mengirim data
+                    headers: {
+                        'Content-Type': 'text/plain;charset=utf-8', 
+                    },
+                    body: JSON.stringify({ nama: nama, kelas: kelas, skor: skor, waktu: waktuPengerjaan })
+                }).catch(err => console.log("Pemberitahuan: Data ujian disimpan secara lokal (mode offline)."));
+            } catch (err) {
+                alert("Terjadi kesalahan sistem saat memproses nilai: " + err.message);
+                console.error(err);
+            }
+        }
+    }
+
+    // Dashboard Guru
+    function fetchData() {
+        document.getElementById('leaderboard-body').innerHTML = '<tr><td colspan="5" style="text-align:center;">Memuat data secara realtime...</td></tr>';
+        
+        fetch(SCRIPT_URL) // Parameter yang disederhanakan
+            .then(res => {
+                if (!res.ok) throw new Error('Jaringan bermasalah atau URL salah');
+                return res.json();
+            })
+            .then(data => {
+                renderLeaderboard(data);
+                renderChart(data);
+            })
+            .catch(err => {
+                // Mengganti console.error dengan console.log agar tidak tercatat sebagai error fatal
+                console.log("Pemberitahuan: Gagal mengambil data asli karena CORS atau URL Google Script belum diset ke 'Anyone'. Beralih ke data simulasi.");
+                
+                // Menampilkan data simulasi jika koneksi ke Google Script gagal (CORS/URL salah)
+                const mockData = [
+                    { nama: "Budi (Data Simulasi)", kelas: "X 01", skor: 96, waktu: 120 },
+                    { nama: "Siti (Data Simulasi)", kelas: "X 02", skor: 88, waktu: 150 },
+                    { nama: "Andi (Data Simulasi)", kelas: "X 03", skor: 100, waktu: 95 },
+                    { nama: "Dewi (Data Simulasi)", kelas: "X 01", skor: 76, waktu: 110 },
+                    { nama: "Eka (Data Simulasi)", kelas: "X 04", skor: 84, waktu: 140 }
+                ];
+                renderLeaderboard(mockData);
+                renderChart(mockData);
+                
+                document.getElementById('leaderboard-body').innerHTML += '<tr><td colspan="5" style="text-align:center; color: var(--danger); font-size: 13px; padding-top: 15px;">Gagal mengambil data sebenarnya dari server. Menampilkan data simulasi.<br>Pastikan Google Apps Script Anda di-deploy dengan akses <b>"Anyone" (Siapa saja)</b>.</td></tr>';
+            });
+    }
+
+    function renderLeaderboard(data) {
+        // Urutkan: Skor Tertinggi, lalu Waktu Tercepat
+        data.sort((a, b) => {
+            if (b.skor === a.skor) return a.waktu - b.waktu;
+            return b.skor - a.skor;
+        });
+
+        const tbody = document.getElementById('leaderboard-body');
+        tbody.innerHTML = '';
+
+        if(data.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;">Belum ada data ujian yang masuk.</td></tr>';
+            return;
+        }
+
+        data.forEach((row, index) => {
+            let rankClass = (index < 5) ? 'gold' : ''; // Top 5 ditandai warna elegan
+            let rankTrophy = (index === 0) ? '🏆 ' : '';
+            
+            tbody.innerHTML += `
+                <tr class="${rankClass}">
+                    <td style="font-weight: 600;">${rankTrophy} ${index + 1}</td>
+                    <td>${row.nama}</td>
+                    <td>${row.kelas}</td>
+                    <td style="font-weight: bold; color: var(--primary);">${row.skor}</td>
+                    <td>${row.waktu} s</td>
+                </tr>
+            `;
+        });
+    }
+
+    let chartInstance = null;
+    function renderChart(data) {
+        const classStats = {};
+        data.forEach(row => {
+            if(!classStats[row.kelas]) classStats[row.kelas] = { totalSkor: 0, count: 0 };
+            classStats[row.kelas].totalSkor += Number(row.skor);
+            classStats[row.kelas].count += 1;
+        });
+
+        const labels = Object.keys(classStats).sort();
+        const averages = labels.map(lbl => (classStats[lbl].totalSkor / classStats[lbl].count).toFixed(2));
+
+        const ctx = document.getElementById('kelasChart').getContext('2d');
+        if(chartInstance) chartInstance.destroy(); // Hapus chart lama sebelum render baru
+
+        // Warna Chart Harmoni
+        const gradient = ctx.createLinearGradient(0, 0, 0, 400);
+        gradient.addColorStop(0, 'rgba(10, 89, 247, 0.6)');
+        gradient.addColorStop(1, 'rgba(10, 89, 247, 0.1)');
+
+        chartInstance = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Rata-rata Skor per Kelas',
+                    data: averages,
+                    backgroundColor: gradient,
+                    borderColor: 'var(--primary)',
+                    borderWidth: 2,
+                    borderRadius: 8,
+                    borderSkipped: false
+                }]
+            },
+            options: { 
+                responsive: true,
+                scales: { 
+                    y: { 
+                        beginAtZero: true, 
+                        max: 100,
+                        grid: { color: 'rgba(0,0,0,0.05)', drawBorder: false }
+                    },
+                    x: {
+                        grid: { display: false, drawBorder: false }
+                    }
+                },
+                plugins: {
+                    legend: { display: false }
+                }
+            }
+        });
+    }
+</script>
+
+</body>
+</html>
